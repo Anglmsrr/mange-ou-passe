@@ -29,7 +29,7 @@ bold "🍽️  Mange ou Passe — installation ($OS)"
 # Missing or too old Python / Node are installed automatically, without sudo, inside this folder (.tools/):
 #   Python 3.12 through uv (https://docs.astral.sh/uv), Node.js 22 LTS from nodejs.org (checksum verified).
 # MOP_FORCE_LOCAL=1 forces those local copies even when suitable versions are already installed.
-bold "1/6 Python et Node.js"
+bold "1/7 Python et Node.js"
 TOOLS="$ROOT/.tools"
 FORCE="${MOP_FORCE_LOCAL:-}"
 command -v curl >/dev/null || die "curl introuvable. $(hint curl curl curl curl)"
@@ -82,7 +82,7 @@ if [ -z "$NODE_OK" ]; then
 fi
 
 # ---------------------------------------------------------------- python
-bold "2/6 Environnement Python (.venv)"
+bold "2/7 Environnement Python (.venv)"
 if [ ! -x .venv/bin/python ]; then
   if [ -n "$PY" ]; then "$PY" -m venv .venv
   else "$TOOLS/uv/uv" venv --quiet --seed --python 3.12 .venv; fi
@@ -92,11 +92,11 @@ fi
 ok "edge-tts, Pillow, mcp installés"
 
 # ---------------------------------------------------------------- node
-bold "3/6 Dépendances Node (Remotion)"
+bold "3/7 Dépendances Node (Remotion)"
 if [ -f package-lock.json ]; then npm ci --no-audit --no-fund --loglevel=error; else npm install --no-audit --no-fund --loglevel=error; fi
 ok "Remotion installé"
 
-bold "4/6 Navigateur de rendu (Chrome Headless Shell)"
+bold "4/7 Navigateur de rendu (Chrome Headless Shell)"
 if node node_modules/@remotion/cli/remotion-cli.js browser ensure >/dev/null 2>&1; then
   ok "navigateur prêt"
 else
@@ -111,8 +111,19 @@ if [ "$OS" = "Linux" ]; then
   fi
 fi
 
+# ---------------------------------------------------------------- desktop app
+bold "5/7 App de bureau (Mange ou Passe Studio)"
+APP_OK=""
+if (cd app && if [ -f package-lock.json ]; then npm ci --no-audit --no-fund --loglevel=error; else npm install --no-audit --no-fund --loglevel=error; fi) \
+   && node app/node_modules/electron/install.js; then
+  # npm 11 may skip Electron's postinstall: install.js above downloads the binary when it is missing
+  if node app/setup.cjs; then APP_OK=1; ok "app installée"; else warn "app installée, mais sans raccourci : lance-la avec ./mop app"; APP_OK=1; fi
+else
+  warn "installation de l'app impossible pour l'instant (réseau ?) : relance ./install.sh plus tard"
+fi
+
 # ---------------------------------------------------------------- config
-bold "5/6 Configuration"
+bold "6/7 Configuration"
 [ -f .env ] || { cp .env.example .env; ok ".env créé (ajoute une clé Pexels gratuite pour de meilleures photos)"; }
 PYBIN="$ROOT/.venv/bin/python"
 cat > .mcp.json <<JSON
@@ -128,7 +139,7 @@ JSON
 ok ".mcp.json écrit (serveur MCP pour Claude Code ouvert dans ce dossier)"
 
 # ---------------------------------------------------------------- check
-bold "6/6 Vérification"
+bold "7/7 Vérification"
 .venv/bin/python -c "import edge_tts, PIL, mcp, certifi" && ok "modules Python OK"
 node node_modules/typescript/bin/tsc -p . >/dev/null && ok "projet Remotion OK"
 .venv/bin/python scripts/build_episode.py --list-categories >/dev/null && ok "dataset OK (504 aliments)"
@@ -143,6 +154,12 @@ bold "✅ Installation terminée"
 cat <<TXT
 
   Aller dans le dossier : cd "$ROOT"
+TXT
+if [ -n "$APP_OK" ]; then
+  if [ "$OS" = Darwin ]; then echo "  App de bureau :       « Mange ou Passe Studio » dans ~/Applications (ou ./mop app)"
+  else echo "  App de bureau :       « Mange ou Passe Studio » dans le menu des applications (ou ./mop app)"; fi
+fi
+cat <<TXT
   Créer une vidéo :      ./mop make episodes/demo.json
   Vidéo aléatoire :      ./mop make --random 8 --category desserts
   Éditeur visuel :       ./mop studio

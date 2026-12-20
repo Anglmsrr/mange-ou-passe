@@ -88,11 +88,34 @@ cd mange-ou-passe
 ```
 </details>
 
-L'installeur crée l'environnement Python (`.venv`), installe Remotion, télécharge le navigateur de rendu, crée `.env`
-et `.mcp.json`, vérifie tout, puis affiche les commandes MCP exactes pour ta machine.
+L'installeur crée l'environnement Python (`.venv`), installe Remotion, télécharge le navigateur de rendu, installe
+l'app de bureau **Mange ou Passe Studio**, crée `.env` et `.mcp.json`, vérifie tout, puis affiche les commandes MCP
+exactes pour ta machine.
 
 > 💡 **Recommandé :** une clé [Pexels](https://www.pexels.com/api/) gratuite dans `.env` (`PEXELS_API_KEY=...`).
 > Sans clé, les sources gratuites limitent le nombre de requêtes et les photos d'aliments rares sont moins bonnes.
+
+---
+
+## 🖥️ App de bureau : Mange ou Passe Studio
+
+Une app Electron (macOS, Windows, Linux) au style iOS 26 « liquid glass », installée en même temps que le reste.
+
+- **Studio** : liste des aliments, réglages (voix, rythme, zoom, statistiques, imprévus), aperçu dans un téléphone,
+  rendu en un clic avec la progression étape par étape.
+- **Bibliothèque** : les 504 aliments du dataset, par catégorie, ajout direct à l'épisode, glisser-déposer de tes
+  propres photos, clé Pexels et cache des images.
+- **Rendus et agents** : vidéos terminées, serveur MCP HTTP à allumer d'un interrupteur, configuration prête à copier
+  pour Claude Desktop / Claude Code, et journal de ce que font les agents IA.
+
+Lancer l'app :
+
+- **macOS** : `~/Applications/Mange ou Passe Studio.app` (Launchpad, Spotlight) ;
+- **Windows** : menu Démarrer et raccourci sur le Bureau ;
+- **Linux** : menu des applications ;
+- partout : `./mop app` (Windows : `mop app`).
+
+Recréer ou retirer les raccourcis : `node app/setup.cjs` / `node app/setup.cjs --remove`.
 
 ---
 
@@ -108,6 +131,7 @@ Dans le dossier du projet, le lanceur `mop` fait tout (Windows : `.\mop` ou `mop
 ./mop make episodes/demo.json --no-render           # prépare seulement…
 ./mop studio                                        # …puis aperçu et retouches en direct
 ./mop categories                                    # les 17 catégories du dataset
+./mop app                                           # ouvre l'app de bureau
 ./mop mcp                                           # lance le serveur MCP
 ```
 

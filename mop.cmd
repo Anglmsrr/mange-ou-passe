@@ -1,5 +1,5 @@
 @echo off
-rem Mange ou Passe launcher (Windows): mop make episodes\demo.json, mop studio, mop categories, mop timeline ID, mop mcp
+rem Mange ou Passe launcher (Windows): mop make episodes\demo.json, mop studio, mop categories, mop timeline ID, mop mcp, mop app
 rem Uses the Node.js installed in .tools\node when there is one.
 setlocal
 if exist "%~dp0.tools\node\node.exe" set "PATH=%~dp0.tools\node;%PATH%"

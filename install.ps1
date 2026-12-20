@@ -25,7 +25,7 @@ Step "Mange ou Passe - installation (Windows)"
 # Missing or too old Python / Node are installed automatically, without admin rights, inside this folder (.tools\):
 #   Python 3.12 through uv (https://docs.astral.sh/uv), Node.js 22 LTS from nodejs.org (checksum verified).
 # $env:MOP_FORCE_LOCAL = 1 forces those local copies even when suitable versions are already installed.
-Step "1/6 Python et Node.js"
+Step "1/7 Python et Node.js"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $ProgressPreference = "SilentlyContinue"   # Invoke-WebRequest is very slow with its progress bar
 $Tools = Join-Path $Root ".tools"
@@ -84,7 +84,7 @@ if (-not $NodeOk) {
 }
 
 # ---------------------------------------------------------------- python
-Step "2/6 Environnement Python (.venv)"
+Step "2/7 Environnement Python (.venv)"
 $VPy = Join-Path $Root ".venv\Scripts\python.exe"
 if (-not (Test-Path $VPy)) {
   if ($PyExe) { Run $PyExe ($PyArgs + @("-m", "venv", ".venv")) }
@@ -95,16 +95,32 @@ Run $VPy @("-m", "pip", "install", "--quiet", "-r", "requirements.txt")
 Ok "edge-tts, Pillow, mcp installés"
 
 # ---------------------------------------------------------------- node
-Step "3/6 Dépendances Node (Remotion)"
+Step "3/7 Dépendances Node (Remotion)"
 if (Test-Path "package-lock.json") { Run "npm.cmd" @("ci", "--no-audit", "--no-fund", "--loglevel=error") }
 else { Run "npm.cmd" @("install", "--no-audit", "--no-fund", "--loglevel=error") }
 Ok "Remotion installé"
 
-Step "4/6 Navigateur de rendu (Chrome Headless Shell)"
+Step "4/7 Navigateur de rendu (Chrome Headless Shell)"
 if ((Quiet "node" @("node_modules\@remotion\cli\remotion-cli.js", "browser", "ensure")) -eq 0) { Ok "navigateur prêt" } else { Warn "téléchargement impossible pour l'instant : retenté au premier rendu" }
 
+# ---------------------------------------------------------------- desktop app
+Step "5/7 App de bureau (Mange ou Passe Studio)"
+$AppOk = $false
+$npmVerb = if (Test-Path "app\package-lock.json") { "ci" } else { "install" }
+& npm.cmd $npmVerb --prefix app --no-audit --no-fund --loglevel=error
+if ($LASTEXITCODE -eq 0) {
+  # npm 11 may skip Electron's postinstall: install.js downloads the binary when it is missing
+  & node "app\node_modules\electron\install.js"
+  if ($LASTEXITCODE -eq 0) {
+    $AppOk = $true
+    & node "app\setup.cjs"
+    if ($LASTEXITCODE -eq 0) { Ok "app installée" } else { Warn "app installée, mais sans raccourci : lance-la avec .\mop app" }
+  }
+}
+if (-not $AppOk) { Warn "installation de l'app impossible pour l'instant (réseau ?) : relance install.cmd plus tard" }
+
 # ---------------------------------------------------------------- config
-Step "5/6 Configuration"
+Step "6/7 Configuration"
 if (-not (Test-Path ".env")) { Copy-Item ".env.example" ".env"; Ok ".env créé (ajoute une clé Pexels gratuite pour de meilleures photos)" }
 $Server = Join-Path $Root "mcp_server.py"
 $mcp = @{ mcpServers = @{ "eat-or-pass" = @{ command = $VPy; args = @($Server) } } } | ConvertTo-Json -Depth 5
@@ -112,7 +128,7 @@ $mcp = @{ mcpServers = @{ "eat-or-pass" = @{ command = $VPy; args = @($Server) }
 Ok ".mcp.json écrit (serveur MCP pour Claude Code ouvert dans ce dossier)"
 
 # ---------------------------------------------------------------- check
-Step "6/6 Vérification"
+Step "7/7 Vérification"
 Run $VPy @("-c", "import edge_tts, PIL, mcp, certifi"); Ok "modules Python OK"
 Run "node" @("node_modules\typescript\bin\tsc", "-p", "."); Ok "projet Remotion OK"
 if ((Quiet $VPy @("scripts\build_episode.py", "--list-categories")) -eq 0) { Ok "dataset OK (504 aliments)" } else { Die "dataset illisible" }
@@ -128,6 +144,7 @@ Step "Installation terminée"
 Write-Host @"
 
   Aller dans le dossier : cd "$Root"
+  App de bureau :        $(if ($AppOk) { "« Mange ou Passe Studio » dans le menu Démarrer et sur le Bureau (ou .\mop app)" } else { "non installée : relance install.cmd" })
   Créer une vidéo :      .\mop make episodes\demo.json
   Vidéo aléatoire :      .\mop make --random 8 --category desserts
   Éditeur visuel :       .\mop studio

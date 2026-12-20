@@ -281,6 +281,15 @@ def _find_item(ep: dict, food: str | int) -> int:
     raise ToolError(f"aliment introuvable : {food}. Aliments : {', '.join(it['name'] for it in items)}")
 
 
+def _activity(tool: str, text: str, episode_id: str = "") -> None:
+    """Append one line to out/agent-activity.jsonl: the desktop app shows it as the agents' activity."""
+    with contextlib.suppress(OSError):
+        OUT.mkdir(parents=True, exist_ok=True)
+        with (OUT / "agent-activity.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"t": time.time(), "tool": tool, "text": text, "episode_id": episode_id},
+                               ensure_ascii=False) + "\n")
+
+
 def _save_episode(ep: dict) -> None:
     _episode_path(ep["id"]).write_text(json.dumps(ep, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -419,6 +428,7 @@ def create_episode(
         if k not in explicit or explicit[k] == be.SETTINGS[k][0]:
             ep[k] = v
     path.write_text(json.dumps(ep, ensure_ascii=False, indent=2), encoding="utf-8")
+    _activity("create_episode", f"{episode_id} · {len(items)} aliments", episode_id)
     return {"episode_id": episode_id, "path": str(path), "foods": [i["name"] for i in items], "episode": ep}
 
 
@@ -438,6 +448,7 @@ def update_episode(episode_id: str, changes: dict) -> dict:
     create_episode foods). Then call render_video again: voice, photos and timing are redone only where needed."""
     ep = _load_episode(episode_id)
     changes = dict(changes)
+    touched = ", ".join(map(str, changes)) or "aucun changement"
     if "items" in changes:
         ep["items"] = _resolve_foods(changes.pop("items"))
     for k in ("intro", "outro"):
@@ -455,6 +466,7 @@ def update_episode(episode_id: str, changes: dict) -> dict:
     ep.update(checked)
     ep["id"] = episode_id
     _save_episode(ep)
+    _activity("update_episode", f"{episode_id} · {touched}", episode_id)
     return {"episode_id": episode_id, "episode": ep}
 
 
@@ -485,7 +497,9 @@ def get_settings() -> dict:
 def upload_image(data_base64: str, filename: str = "image.png") -> dict:
     """Save an image (or music file) sent as base64 or a data: URI into the project's uploads/ folder.
     Returns the path to use as a food's `image` (or as the `music` setting)."""
-    return {"path": _save_upload(data_base64, filename)}
+    path = _save_upload(data_base64, filename)
+    _activity("upload_image", path)
+    return {"path": path}
 
 
 @mcp.tool()
@@ -501,6 +515,7 @@ def set_food_image(episode_id: str, food: str, image: str, image_fit: str = "") 
             raise ToolError("image_fit : cover ou contain")
         ep["items"][i]["imageFit"] = image_fit
     _save_episode(ep)
+    _activity("set_food_image", f"{ep['items'][i]['name']} · image perso", episode_id)
     return {"episode_id": episode_id, "food": ep["items"][i]}
 
 
@@ -524,6 +539,7 @@ def render_video(episode_id: str, force: bool = False, cutout: bool = False) -> 
     """Start building assets (voice, photos, surprises) and rendering the MP4 in the background.
     Returns a job_id: follow it with job_status or wait_for_job. force=true regenerates voice and photos."""
     _load_episode(episode_id)
+    _activity("render_video", f"{episode_id} · rendu lancé", episode_id)
     return {"job_id": _start_job(episode_id, force, cutout), "episode_id": episode_id}
 
 
@@ -547,6 +563,7 @@ def make_video(
     ep = create_episode(foods=foods, category=category, count=count, title=title, episode_id=episode_id,
                         voice=voice, surprises=surprises, handle=handle, seed=seed, intro=intro, outro=outro,
                         settings=settings)
+    _activity("make_video", f"{ep['episode_id']} · rendu lancé", ep["episode_id"])
     return {"episode_id": ep["episode_id"], "foods": ep["foods"], "job_id": _start_job(ep["episode_id"])}
 
 

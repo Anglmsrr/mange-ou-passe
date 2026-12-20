@@ -6,6 +6,7 @@
 #   ./mop categories                       dataset categories
 #   ./mop timeline <episode-id>            timings of a prepared episode
 #   ./mop mcp [--http --port 8765]         start the MCP server
+#   ./mop app                              open the desktop app (Mange ou Passe Studio)
 DIR="$(cd "$(dirname "$0")" && pwd)"
 [ -x "$DIR/.tools/node/bin/node" ] && PATH="$DIR/.tools/node/bin:$PATH" && export PATH
 cd "$DIR" || exit 1
@@ -16,5 +17,8 @@ case "$cmd" in
   categories) exec .venv/bin/python scripts/build_episode.py --list-categories ;;
   timeline)   exec node scripts/timeline.mjs "$@" ;;
   mcp)        exec .venv/bin/python mcp_server.py "$@" ;;
+  app)        E="$(node -p 'require("./app/node_modules/electron")' 2>/dev/null)"
+              [ -n "$E" ] || { echo "App absente : relance ./install.sh"; exit 1; }
+              if [ "$(uname)" = Linux ]; then exec "$E" app --no-sandbox "$@"; else exec "$E" app "$@"; fi ;;
   *) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; [ "$cmd" = help ] ;;
 esac

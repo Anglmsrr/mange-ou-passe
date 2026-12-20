@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Launcher used by mop.cmd on Windows (mop / ./mop on macOS and Linux do the same in sh). */
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,9 +18,16 @@ const table = {
   categories: [py, [join(root, "scripts", "build_episode.py"), "--list-categories"]],
   mcp: [py, [join(root, "mcp_server.py"), ...args]],
 };
+if (cmd === "app") {
+  let exe;
+  try { exe = createRequire(join(root, "app", "package.json"))("electron"); } catch { console.error("App absente : relance l'installeur."); process.exit(1); }
+  const extra = process.platform === "linux" ? ["--no-sandbox"] : [];
+  spawn(exe, [join(root, "app"), ...extra, ...args], { cwd: root, detached: true, stdio: "ignore" }).unref();
+  process.exit(0);
+}
 if (!table[cmd]) {
   console.log("Usage: mop make episodes/demo.json | mop make --random 8 --category bizarre | mop studio |");
-  console.log("       mop categories | mop timeline <id> | mop mcp [--http --port 8765]");
+  console.log("       mop categories | mop timeline <id> | mop mcp [--http --port 8765] | mop app");
   process.exit(cmd === "help" ? 0 : 1);
 }
 const [exe, a] = table[cmd];

@@ -1,0 +1,14 @@
+{
+  "name": "mange-ou-passe-studio",
+  "productName": "Mange ou Passe Studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App de bureau pour créer des vidéos Mange ou Passe",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^45.8.0"
+  }
+}
