@@ -1,0 +1,20 @@
+#!/usr/bin/env sh
+# Mange ou Passe launcher (macOS / Linux). Uses the Node.js installed in .tools/ when there is one.
+#   ./mop make episodes/demo.json          prepare + render a video  (same options as npm run make)
+#   ./mop make --random 8 --category bizarre
+#   ./mop studio                           live editor in the browser
+#   ./mop categories                       dataset categories
+#   ./mop timeline <episode-id>            timings of a prepared episode
+#   ./mop mcp [--http --port 8765]         start the MCP server
+DIR="$(cd "$(dirname "$0")" && pwd)"
+[ -x "$DIR/.tools/node/bin/node" ] && PATH="$DIR/.tools/node/bin:$PATH" && export PATH
+cd "$DIR" || exit 1
+cmd="${1:-help}"; [ $# -gt 0 ] && shift
+case "$cmd" in
+  make)       exec node scripts/make.mjs "$@" ;;
+  studio)     exec node node_modules/@remotion/cli/remotion-cli.js studio "$@" ;;
+  categories) exec .venv/bin/python scripts/build_episode.py --list-categories ;;
+  timeline)   exec node scripts/timeline.mjs "$@" ;;
+  mcp)        exec .venv/bin/python mcp_server.py "$@" ;;
+  *) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; [ "$cmd" = help ] ;;
+esac

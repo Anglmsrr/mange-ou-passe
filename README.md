@@ -40,7 +40,10 @@ Un fichier JSON (ou une seule phrase à un agent IA) → une vidéo **MP4 1080×
 
 ## 🚀 Installation
 
-Prérequis : **Python 3.10+** et **Node.js 18+**. Pas besoin de ffmpeg (Remotion embarque le sien).
+**Aucun prérequis.** Si Python 3.10+ ou Node.js 18+ manquent, l'installeur les installe tout seul, sans droits
+administrateur, dans le dossier du projet (`.tools/`) : Python 3.12 via [uv](https://docs.astral.sh/uv/),
+Node.js 22 LTS depuis nodejs.org (somme de contrôle vérifiée). Rien n'est modifié ailleurs sur la machine.
+Pas besoin de ffmpeg non plus (Remotion embarque le sien).
 
 ### ⚡ En une commande
 
@@ -72,7 +75,6 @@ cd mange-ou-passe
 ./install.sh            # ou ./install.sh --test pour rendre la vidéo de démo à la fin
 ```
 
-Python ou Node manquant ? `brew install python node` (macOS) · `sudo apt install python3 python3-venv nodejs npm` (Debian/Ubuntu).
 Sous Linux, installe aussi une police emoji : `sudo apt install fonts-noto-color-emoji`.
 </details>
 
@@ -84,8 +86,6 @@ git clone https://github.com/Anglmsrr/mange-ou-passe.git
 cd mange-ou-passe
 .\install.cmd           # ou double-clic sur install.cmd ; .\install.cmd -Test pour rendre la démo
 ```
-
-Python ou Node manquant ? `winget install Python.Python.3.12 OpenJS.NodeJS.LTS`, puis rouvre le terminal.
 </details>
 
 L'installeur crée l'environnement Python (`.venv`), installe Remotion, télécharge le navigateur de rendu, crée `.env`
@@ -98,17 +98,21 @@ et `.mcp.json`, vérifie tout, puis affiche les commandes MCP exactes pour ta ma
 
 ## 🎬 Utilisation
 
+Dans le dossier du projet, le lanceur `mop` fait tout (Windows : `.\mop` ou `mop`) :
+
 ```bash
-npm run make -- episodes/demo.json                       # → out/demo.mp4
-npm run make -- --random 8 --category bizarre            # 8 aliments tirés dans une catégorie
-npm run make -- --random 10 --title "spécial soirée"     # 10 aliments au hasard, titre perso
-npm run make -- episodes/demo.json --force               # refait voix et photos
-npm run make -- episodes/demo.json --no-render           # prépare seulement…
-npm run studio                                           # …puis aperçu et retouches en direct
+./mop make episodes/demo.json                       # → out/demo.mp4
+./mop make --random 8 --category bizarre            # 8 aliments tirés dans une catégorie
+./mop make --random 10 --title "spécial soirée"     # 10 aliments au hasard, titre perso
+./mop make episodes/demo.json --force               # refait voix et photos
+./mop make episodes/demo.json --no-render           # prépare seulement…
+./mop studio                                        # …puis aperçu et retouches en direct
+./mop categories                                    # les 17 catégories du dataset
+./mop mcp                                           # lance le serveur MCP
 ```
 
-Liste des catégories : `.venv/bin/python scripts/build_episode.py --list-categories`
-(Windows : `.venv\Scripts\python.exe scripts\build_episode.py --list-categories`).
+`mop` utilise le Node.js installé dans `.tools/` s'il y en a un. Si Node est déjà sur ta machine,
+`npm run make -- …` et `npm run studio` marchent aussi.
 
 ### Écrire un épisode
 
@@ -229,6 +233,8 @@ episodes/*.json ──► scripts/build_episode.py ──► public/episodes/<id
 |---|---|
 | `scripts/build_episode.py` | voix edge-tts, photos (recherche, cache, recadrage), bruitages, stats, imprévus, réglages |
 | `scripts/make.mjs` | préparation + rendu en une commande |
+| `mop`, `mop.cmd`, `scripts/mop.mjs` | lanceur (utilise le Node local de `.tools/` si présent) |
+| `install.sh`, `install.ps1`, `get.sh`, `get.ps1` | installeurs (Python et Node inclus) et installation en une commande |
 | `src/timing.ts` | toutes les durées (voix, compteur, stats, transitions) |
 | `src/components/Scenes.tsx` | intro, aliment, fin, barre de progression |
 | `src/components/Captions.tsx` | sous-titres mot à mot |

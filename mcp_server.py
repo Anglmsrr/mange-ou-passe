@@ -40,7 +40,9 @@ import build_episode as be  # noqa: E402  (dataset helpers only; builds run in a
 _VENV_PY = ROOT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 PYTHON = str(_VENV_PY) if _VENV_PY.exists() else sys.executable
 # Remotion CLI run through node directly: no npx / shell, so it works the same on Windows, macOS and Linux
-REMOTION = [shutil.which("node") or "node", str(ROOT / "node_modules" / "@remotion" / "cli" / "remotion-cli.js")]
+_LOCAL_NODE = ROOT / ".tools" / "node" / ("node.exe" if os.name == "nt" else "bin/node")  # installed by install.*
+NODE = str(_LOCAL_NODE) if _LOCAL_NODE.exists() else (shutil.which("node") or "node")
+REMOTION = [NODE, str(ROOT / "node_modules" / "@remotion" / "cli" / "remotion-cli.js")]
 _ENV = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
 EPISODES = ROOT / "episodes"
 UPLOADS = ROOT / "uploads"  # images/music sent by agents as base64

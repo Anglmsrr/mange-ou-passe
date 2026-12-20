@@ -26,24 +26,67 @@ hint() {  # how to install a missing tool on this machine
 bold "🍽️  Mange ou Passe — installation ($OS)"
 
 # ---------------------------------------------------------------- prerequisites
-bold "1/6 Prérequis"
-PY=""
-for c in python3.13 python3.12 python3.11 python3.10 python3 python; do
-  if command -v "$c" >/dev/null && "$c" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then PY="$c"; break; fi
-done
-[ -n "$PY" ] || die "Python 3.10+ introuvable. $(hint python@3.12 'python3 python3-venv' python3 python)"
-ok "Python $("$PY" -c 'import platform; print(platform.python_version())')"
-"$PY" -c 'import venv, ensurepip' 2>/dev/null || die "module venv manquant. $(hint python@3.12 python3-venv python3 python)"
+# Missing or too old Python / Node are installed automatically, without sudo, inside this folder (.tools/):
+#   Python 3.12 through uv (https://docs.astral.sh/uv), Node.js 22 LTS from nodejs.org (checksum verified).
+# MOP_FORCE_LOCAL=1 forces those local copies even when suitable versions are already installed.
+bold "1/6 Python et Node.js"
+TOOLS="$ROOT/.tools"
+FORCE="${MOP_FORCE_LOCAL:-}"
+command -v curl >/dev/null || die "curl introuvable. $(hint curl curl curl curl)"
 
-command -v node >/dev/null || die "Node.js 18+ introuvable. $(hint node nodejs nodejs nodejs) — ou https://nodejs.org"
-NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
-[ "$NODE_MAJOR" -ge 18 ] || die "Node.js $NODE_MAJOR trop ancien (18+ requis) — https://nodejs.org"
-command -v npm >/dev/null || die "npm introuvable. $(hint node npm npm npm)"
-ok "Node.js $(node -v), npm $(npm -v)"
+ARCH="$(uname -m)"
+case "$ARCH" in x86_64|amd64) ARCH=x64;; arm64|aarch64) ARCH=arm64;; *) ARCH="";; esac
+case "$OS" in Darwin) PLAT=darwin;; Linux) PLAT=linux;; *) PLAT="";; esac
+
+PY=""
+if [ -z "$FORCE" ]; then
+  for c in python3.13 python3.12 python3.11 python3.10 python3 python; do
+    if command -v "$c" >/dev/null && "$c" -c 'import sys, venv, ensurepip; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then PY="$c"; break; fi
+  done
+fi
+if [ -n "$PY" ]; then
+  ok "Python $("$PY" -c 'import platform; print(platform.python_version())') (déjà installé)"
+else
+  echo "  → installation de Python 3.12 (uv, sans sudo)…"
+  if [ ! -x "$TOOLS/uv/uv" ]; then
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="$TOOLS/uv" UV_NO_MODIFY_PATH=1 sh >/dev/null 2>&1 \
+      || die "installation de uv impossible. Installe Python 3.10+ toi-même : $(hint python@3.12 'python3 python3-venv' python3 python)"
+  fi
+  "$TOOLS/uv/uv" python install 3.12 --quiet || die "téléchargement de Python impossible"
+  ok "Python 3.12 installé (géré par uv)"
+fi
+
+NODE_OK=""
+if [ -z "$FORCE" ] && command -v node >/dev/null && command -v npm >/dev/null \
+   && [ "$(node -p 'process.versions.node.split(".")[0]')" -ge 18 ]; then
+  NODE_OK=1
+  ok "Node.js $(node -v) (déjà installé)"
+fi
+if [ -z "$NODE_OK" ]; then
+  if [ ! -x "$TOOLS/node/bin/node" ]; then
+    [ -n "$ARCH" ] && [ -n "$PLAT" ] || die "Node.js 18+ requis (pas de binaire officiel pour $OS $(uname -m)) : https://nodejs.org"
+    echo "  → installation de Node.js 22 LTS (nodejs.org, sans sudo)…"
+    BASE="https://nodejs.org/dist/latest-v22.x"
+    LINE="$(curl -fsSL "$BASE/SHASUMS256.txt" | grep " node-v[0-9.]*-$PLAT-$ARCH.tar.gz\$")" || die "version de Node introuvable sur nodejs.org"
+    SUM="${LINE%% *}"; FILE="${LINE##* }"
+    TMP="$(mktemp -d)"
+    curl -fsSL "$BASE/$FILE" -o "$TMP/$FILE" || die "téléchargement de Node impossible"
+    if command -v shasum >/dev/null; then GOT="$(shasum -a 256 "$TMP/$FILE" | cut -d' ' -f1)"; else GOT="$(sha256sum "$TMP/$FILE" | cut -d' ' -f1)"; fi
+    [ "$GOT" = "$SUM" ] || die "somme de contrôle Node invalide (téléchargement corrompu)"
+    mkdir -p "$TOOLS/node"
+    tar -xzf "$TMP/$FILE" -C "$TOOLS/node" --strip-components=1
+    rm -rf "$TMP"
+  fi
+  export PATH="$TOOLS/node/bin:$PATH"
+  ok "Node.js $(node -v) installé dans .tools/node"
+fi
 
 # ---------------------------------------------------------------- python
 bold "2/6 Environnement Python (.venv)"
-[ -x .venv/bin/python ] || "$PY" -m venv .venv
+if [ ! -x .venv/bin/python ]; then
+  if [ -n "$PY" ]; then "$PY" -m venv .venv
+  else "$TOOLS/uv/uv" venv --quiet --seed --python 3.12 .venv; fi
+fi
 .venv/bin/python -m pip install --quiet --upgrade pip
 .venv/bin/python -m pip install --quiet -r requirements.txt
 ok "edge-tts, Pillow, mcp installés"
@@ -92,16 +135,17 @@ node node_modules/typescript/bin/tsc -p . >/dev/null && ok "projet Remotion OK"
 
 if [ "${1:-}" = "--test" ]; then
   bold "Rendu de la vidéo de démo…"
-  npm run --silent make -- episodes/demo.json
+  ./mop make episodes/demo.json
 fi
 
 echo
 bold "✅ Installation terminée"
 cat <<TXT
 
-  Créer une vidéo :      npm run make -- episodes/demo.json
-  Vidéo aléatoire :      npm run make -- --random 8 --category desserts
-  Éditeur visuel :       npm run studio
+  Aller dans le dossier : cd "$ROOT"
+  Créer une vidéo :      ./mop make episodes/demo.json
+  Vidéo aléatoire :      ./mop make --random 8 --category desserts
+  Éditeur visuel :       ./mop studio
 
   Serveur MCP (agents IA)
     Claude Code :        claude mcp add eat-or-pass -- "$PYBIN" "$ROOT/mcp_server.py"

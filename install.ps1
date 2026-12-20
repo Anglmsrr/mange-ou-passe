@@ -12,33 +12,84 @@ function Step($t) { Write-Host $t -ForegroundColor White }
 function Ok($t)   { Write-Host "  [ok] $t" -ForegroundColor Green }
 function Warn($t) { Write-Host "  [!]  $t" -ForegroundColor Yellow }
 function Die($t)  { Write-Host "  [x]  $t" -ForegroundColor Red; exit 1 }
+function Quiet($exe, [string[]]$a) {  # exit code of a native command, output hidden, never throws
+  $old = $ErrorActionPreference; $ErrorActionPreference = "Continue"; $global:LASTEXITCODE = 1
+  try { & $exe @a *> $null } catch { }
+  $ErrorActionPreference = $old; return $LASTEXITCODE
+}
 function Run($exe, [string[]]$a) { & $exe @a; if ($LASTEXITCODE -ne 0) { Die "échec : $exe $($a -join ' ')" } }
 
 Step "Mange ou Passe - installation (Windows)"
 
 # ---------------------------------------------------------------- prerequisites
-Step "1/6 Prérequis"
+# Missing or too old Python / Node are installed automatically, without admin rights, inside this folder (.tools\):
+#   Python 3.12 through uv (https://docs.astral.sh/uv), Node.js 22 LTS from nodejs.org (checksum verified).
+# $env:MOP_FORCE_LOCAL = 1 forces those local copies even when suitable versions are already installed.
+Step "1/6 Python et Node.js"
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$ProgressPreference = "SilentlyContinue"   # Invoke-WebRequest is very slow with its progress bar
+$Tools = Join-Path $Root ".tools"
+$Force = [bool]$env:MOP_FORCE_LOCAL
+$Uv = Join-Path $Tools "uv\uv.exe"
+
 $PyExe = $null; $PyArgs = @()
-foreach ($c in @("py -3", "python", "python3")) {
-  $parts = $c.Split(" ")
-  if (Get-Command $parts[0] -ErrorAction SilentlyContinue) {
-    $rest = @($parts | Select-Object -Skip 1)
-    & $parts[0] @rest -c "import sys; sys.exit(sys.version_info < (3, 10))" 2>$null
-    if ($LASTEXITCODE -eq 0) { $PyExe = $parts[0]; $PyArgs = $rest; break }
+if (-not $Force) {
+  foreach ($c in @("py -3", "python", "python3")) {
+    $parts = $c.Split(" ")
+    if (Get-Command $parts[0] -ErrorAction SilentlyContinue) {
+      $rest = @($parts | Select-Object -Skip 1)
+      $code = Quiet $parts[0] ($rest + @("-c", "import sys, venv, ensurepip; sys.exit(sys.version_info < (3, 10))"))
+      if ($code -eq 0) { $PyExe = $parts[0]; $PyArgs = $rest; break }
+    }
   }
 }
-if (-not $PyExe) { Die "Python 3.10+ introuvable : winget install Python.Python.3.12  (ou https://www.python.org, cocher 'Add to PATH')" }
-Ok ("Python " + (& $PyExe @PyArgs -c "import platform; print(platform.python_version())"))
+if ($PyExe) {
+  Ok ("Python " + (& $PyExe @PyArgs -c "import platform; print(platform.python_version())") + " (déjà installé)")
+} else {
+  Write-Host "  -> installation de Python 3.12 (uv, sans droits administrateur)..."
+  if (-not (Test-Path $Uv)) {
+    $env:UV_INSTALL_DIR = Join-Path $Tools "uv"; $env:UV_NO_MODIFY_PATH = "1"
+    try { Invoke-RestMethod https://astral.sh/uv/install.ps1 | Invoke-Expression | Out-Null }
+    catch { Die "installation de uv impossible. Installe Python 3.10+ : winget install Python.Python.3.12" }
+  }
+  Run $Uv @("python", "install", "3.12", "--quiet")
+  Ok "Python 3.12 installé (géré par uv)"
+}
 
-if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Die "Node.js 18+ introuvable : winget install OpenJS.NodeJS.LTS  (ou https://nodejs.org)" }
-$NodeMajor = [int](node -p "process.versions.node.split('.')[0]")
-if ($NodeMajor -lt 18) { Die "Node.js $NodeMajor trop ancien (18+ requis) : winget install OpenJS.NodeJS.LTS" }
-Ok ("Node.js " + (node -v))
+$NodeOk = $false
+if (-not $Force -and (Get-Command node -ErrorAction SilentlyContinue) -and (Get-Command npm.cmd -ErrorAction SilentlyContinue)) {
+  if ([int](node -p "process.versions.node.split('.')[0]") -ge 18) { $NodeOk = $true; Ok ("Node.js " + (node -v) + " (déjà installé)") }
+}
+if (-not $NodeOk) {
+  $NodeDir = Join-Path $Tools "node"
+  if (-not (Test-Path (Join-Path $NodeDir "node.exe"))) {
+    Write-Host "  -> installation de Node.js 22 LTS (nodejs.org, sans droits administrateur)..."
+    $Arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
+    $Base = "https://nodejs.org/dist/latest-v22.x"
+    $Sums = (Invoke-WebRequest "$Base/SHASUMS256.txt" -UseBasicParsing).Content
+    $Line = ($Sums -split "`n") | Where-Object { $_.Trim() -like "*-win-$Arch.zip" } | Select-Object -First 1
+    if (-not $Line) { Die "version de Node introuvable sur nodejs.org" }
+    $Line = $Line.Trim(); $Sum = $Line.Split(" ")[0]; $File = $Line.Split(" ")[-1]
+    $Zip = Join-Path $env:TEMP $File
+    Invoke-WebRequest "$Base/$File" -OutFile $Zip -UseBasicParsing
+    if ((Get-FileHash $Zip -Algorithm SHA256).Hash.ToLower() -ne $Sum) { Die "somme de contrôle Node invalide (téléchargement corrompu)" }
+    $Tmp = Join-Path $env:TEMP ("mop-node-" + [guid]::NewGuid().ToString("N"))
+    Expand-Archive $Zip -DestinationPath $Tmp -Force
+    New-Item -ItemType Directory -Force -Path $Tools | Out-Null
+    Move-Item (Get-ChildItem $Tmp | Select-Object -First 1).FullName $NodeDir
+    Remove-Item $Zip, $Tmp -Recurse -Force -ErrorAction SilentlyContinue
+  }
+  $env:Path = "$NodeDir;$env:Path"
+  Ok ("Node.js " + (node -v) + " installé dans .tools\node")
+}
 
 # ---------------------------------------------------------------- python
 Step "2/6 Environnement Python (.venv)"
 $VPy = Join-Path $Root ".venv\Scripts\python.exe"
-if (-not (Test-Path $VPy)) { Run $PyExe ($PyArgs + @("-m", "venv", ".venv")) }
+if (-not (Test-Path $VPy)) {
+  if ($PyExe) { Run $PyExe ($PyArgs + @("-m", "venv", ".venv")) }
+  else { Run $Uv @("venv", "--quiet", "--seed", "--python", "3.12", ".venv") }
+}
 Run $VPy @("-m", "pip", "install", "--quiet", "--upgrade", "pip")
 Run $VPy @("-m", "pip", "install", "--quiet", "-r", "requirements.txt")
 Ok "edge-tts, Pillow, mcp installés"
@@ -50,8 +101,7 @@ else { Run "npm.cmd" @("install", "--no-audit", "--no-fund", "--loglevel=error")
 Ok "Remotion installé"
 
 Step "4/6 Navigateur de rendu (Chrome Headless Shell)"
-& node "node_modules\@remotion\cli\remotion-cli.js" browser ensure *> $null
-if ($LASTEXITCODE -eq 0) { Ok "navigateur prêt" } else { Warn "téléchargement impossible pour l'instant : retenté au premier rendu" }
+if ((Quiet "node" @("node_modules\@remotion\cli\remotion-cli.js", "browser", "ensure")) -eq 0) { Ok "navigateur prêt" } else { Warn "téléchargement impossible pour l'instant : retenté au premier rendu" }
 
 # ---------------------------------------------------------------- config
 Step "5/6 Configuration"
@@ -65,8 +115,7 @@ Ok ".mcp.json écrit (serveur MCP pour Claude Code ouvert dans ce dossier)"
 Step "6/6 Vérification"
 Run $VPy @("-c", "import edge_tts, PIL, mcp, certifi"); Ok "modules Python OK"
 Run "node" @("node_modules\typescript\bin\tsc", "-p", "."); Ok "projet Remotion OK"
-& $VPy "scripts\build_episode.py" --list-categories *> $null
-if ($LASTEXITCODE -eq 0) { Ok "dataset OK (504 aliments)" } else { Die "dataset illisible" }
+if ((Quiet $VPy @("scripts\build_episode.py", "--list-categories")) -eq 0) { Ok "dataset OK (504 aliments)" } else { Die "dataset illisible" }
 
 if ($Test) {
   Step "Rendu de la vidéo de démo..."
@@ -78,9 +127,10 @@ Write-Host ""
 Step "Installation terminée"
 Write-Host @"
 
-  Créer une vidéo :      npm run make -- episodes/demo.json
-  Vidéo aléatoire :      npm run make -- --random 8 --category desserts
-  Éditeur visuel :       npm run studio
+  Aller dans le dossier : cd "$Root"
+  Créer une vidéo :      .\mop make episodes\demo.json
+  Vidéo aléatoire :      .\mop make --random 8 --category desserts
+  Éditeur visuel :       .\mop studio
 
   Serveur MCP (agents IA)
     Claude Code :        claude mcp add eat-or-pass -- "$VPy" "$Server"

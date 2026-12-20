@@ -1,0 +1,32 @@
+#!/usr/bin/env node
+/** Launcher used by mop.cmd on Windows (mop / ./mop on macOS and Linux do the same in sh). */
+import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const win = process.platform === "win32";
+const py = win ? join(root, ".venv", "Scripts", "python.exe") : join(root, ".venv", "bin", "python");
+const [cmd = "help", ...args] = process.argv.slice(2);
+const node = (file, a) => [process.execPath, [join(root, file), ...a]];
+const table = {
+  make: node("scripts/make.mjs", args),
+  studio: node("node_modules/@remotion/cli/remotion-cli.js", ["studio", ...args]),
+  timeline: node("scripts/timeline.mjs", args),
+  categories: [py, [join(root, "scripts", "build_episode.py"), "--list-categories"]],
+  mcp: [py, [join(root, "mcp_server.py"), ...args]],
+};
+if (!table[cmd]) {
+  console.log("Usage: mop make episodes/demo.json | mop make --random 8 --category bizarre | mop studio |");
+  console.log("       mop categories | mop timeline <id> | mop mcp [--http --port 8765]");
+  process.exit(cmd === "help" ? 0 : 1);
+}
+const [exe, a] = table[cmd];
+if (exe === py && !existsSync(py)) {
+  console.error("Environnement Python absent : lance d'abord l'installeur.");
+  process.exit(1);
+}
+const env = { ...process.env, PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" };
+const r = spawnSync(exe, a, { cwd: root, stdio: "inherit", env });
+process.exit(r.status ?? 1);
