@@ -1,7 +1,10 @@
 ﻿# Mange ou Passe — installer for Windows (PowerShell 5.1+).
-#   .\install.ps1            install everything      (or double-click install.cmd)
-#   .\install.ps1 -Test      install, then render the demo video (needs internet, ~2 min)
-param([switch]$Test)
+#   .\install.ps1             menu: install or update, with or without the desktop app (or double-click install.cmd)
+#   .\install.ps1 -Yes        install (or repair) without asking
+#   .\install.ps1 -Update     fetch the latest version from GitHub, then refresh what changed
+#   .\install.ps1 -NoApp      without the desktop app (remembered; -App brings it back)
+#   .\install.ps1 -Test       then render the demo video (needs internet, ~2 min)
+param([switch]$Test, [switch]$Update, [switch]$NoApp, [switch]$App, [switch]$Yes, [switch]$Relaunch, [switch]$Fetched)
 $ErrorActionPreference = "Stop"
 Set-Location -Path $PSScriptRoot
 $Root = (Get-Location).Path
@@ -19,21 +22,94 @@ function Quiet($exe, [string[]]$a) {  # exit code of a native command, output hi
 }
 function Run($exe, [string[]]$a) { & $exe @a; if ($LASTEXITCODE -ne 0) { Die "échec : $exe $($a -join ' ')" } }
 
-Step "Mange ou Passe - installation (Windows)"
+# ---------------------------------------------------------------- options
+$Repo = "Anglmsrr/mange-ou-passe"
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$ProgressPreference = "SilentlyContinue"   # Invoke-WebRequest is very slow with its progress bar
+if ($Relaunch) { Start-Sleep -Seconds 3 }  # started by the app: let it close first (its files are in use)
+if ($Fetched) { $Update = $true }
+$Ask = -not ($Yes -or $Update -or $NoApp -or $App)
+# the app choice is remembered between runs
+$SkipApp = $false
+if ($NoApp) { $SkipApp = $true }
+elseif (-not $App -and (Test-Path ".install-options")) { $SkipApp = [bool](Select-String -Path ".install-options" -Pattern "^NO_APP=1" -Quiet) }
+
+# menu, only when someone can answer (not when the app runs the update)
+if ($Ask -and [Environment]::UserInteractive -and -not [Console]::IsInputRedirected) {
+  $Def = if (Test-Path ".venv") { 3 } else { 1 }
+  if ($SkipApp) { $Def++ }
+  Step "Mange ou Passe - que veux-tu faire ?"
+  Write-Host "  1) Installer (ou réparer), avec l'app de bureau"
+  Write-Host "  2) Installer (ou réparer), sans l'app"
+  Write-Host "  3) Mettre à jour depuis GitHub, avec l'app"
+  Write-Host "  4) Mettre à jour depuis GitHub, sans l'app"
+  $Ch = Read-Host "  Choix [$Def]"
+  if (-not $Ch) { $Ch = "$Def" }
+  switch ($Ch.Trim()) {
+    "1" { $SkipApp = $false }
+    "2" { $SkipApp = $true }
+    "3" { $SkipApp = $false; $Update = $true }
+    "4" { $SkipApp = $true; $Update = $true }
+    default { Die "choix inconnu : $Ch" }
+  }
+}
+[System.IO.File]::WriteAllText((Join-Path $Root ".install-options"), "NO_APP=$([int]$SkipApp)`n")
+
+# fetch the new code, then start again with the new installer
+if ($Update -and -not $Fetched) {
+  Step "Mise à jour depuis GitHub"
+  if ((Test-Path ".git") -and (Get-Command git -ErrorAction SilentlyContinue)) {
+    $Old = (& git rev-parse HEAD)
+    if ((Quiet "git" @("pull", "-q", "--ff-only", "--autostash")) -ne 0) {
+      & git pull -q --ff-only
+      if ($LASTEXITCODE -ne 0) { Die "git pull impossible (fichiers du projet modifiés ?) : regarde git status" }
+    }
+    $New = (& git rev-parse HEAD)
+    if ($Old -eq $New) { Ok ("déjà à la dernière version (" + $New.Substring(0, 7) + ")") }
+    else { Ok ("version " + $Old.Substring(0, 7) + " -> " + $New.Substring(0, 7)); & git --no-pager log --format="      - %s" "$Old..$New" | Select-Object -First 15 }
+  } else {
+    try { $New = (Invoke-RestMethod "https://api.github.com/repos/$Repo/commits/main").sha } catch { Die "GitHub injoignable" }
+    $Cur = if (Test-Path ".mop-version") { (Get-Content ".mop-version" -Raw).Trim() } else { "" }
+    if ($New -eq $Cur) { Ok ("déjà à la dernière version (" + $New.Substring(0, 7) + ")") }
+    else {
+      $Zip = Join-Path $env:TEMP "mop-$New.zip"; $Tmp = Join-Path $env:TEMP "mop-$New"
+      Invoke-WebRequest -UseBasicParsing "https://codeload.github.com/$Repo/zip/$New" -OutFile $Zip
+      Expand-Archive $Zip -DestinationPath $Tmp -Force
+      $Inner = (Get-ChildItem $Tmp | Select-Object -First 1).FullName
+      Copy-Item -Path (Join-Path $Inner "*") -Destination $Root -Recurse -Force
+      Remove-Item $Zip, $Tmp -Recurse -Force -ErrorAction SilentlyContinue
+      [System.IO.File]::WriteAllText((Join-Path $Root ".mop-version"), $New)
+      Ok ("mis à jour (" + $New.Substring(0, 7) + ")")
+    }
+  }
+  $A = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", (Join-Path $Root "install.ps1"), "-Fetched")
+  if ($SkipApp) { $A += "-NoApp" } else { $A += "-App" }
+  if ($Test) { $A += "-Test" }
+  if ($Relaunch) { $A += "-Relaunch" }
+  & powershell @A
+  exit $LASTEXITCODE
+}
+
+# on update, dependencies whose lock file did not change are kept as they are
+function Sum($f) { (Get-FileHash $f -Algorithm SHA1).Hash.ToLower() }
+function Fresh($lock, $mark) { $Update -and (Test-Path $mark) -and ((Get-Content $mark -Raw).Trim() -eq (Sum $lock)) }
+function Stamp($lock, $mark) { [System.IO.File]::WriteAllText((Join-Path $Root $mark), (Sum $lock)) }
+
+if ($Update) { Step "Mange ou Passe - mise à jour (Windows)" } else { Step "Mange ou Passe - installation (Windows)" }
 
 # ---------------------------------------------------------------- prerequisites
 # Missing or too old Python / Node are installed automatically, without admin rights, inside this folder (.tools\):
 #   Python 3.12 through uv (https://docs.astral.sh/uv), Node.js 22 LTS from nodejs.org (checksum verified).
 # $env:MOP_FORCE_LOCAL = 1 forces those local copies even when suitable versions are already installed.
 Step "1/7 Python et Node.js"
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$ProgressPreference = "SilentlyContinue"   # Invoke-WebRequest is very slow with its progress bar
 $Tools = Join-Path $Root ".tools"
 $Force = [bool]$env:MOP_FORCE_LOCAL
 $Uv = Join-Path $Tools "uv\uv.exe"
 
 $PyExe = $null; $PyArgs = @()
-if (-not $Force) {
+$VenvPy = Join-Path $Root ".venv\Scripts\python.exe"
+if ((Test-Path $VenvPy) -and (Quiet $VenvPy @("-c", "import sys; sys.exit(sys.version_info < (3, 10))")) -eq 0) { $PyExe = $VenvPy }
+elseif (-not $Force) {
   foreach ($c in @("py -3", "python", "python3")) {
     $parts = $c.Split(" ")
     if (Get-Command $parts[0] -ErrorAction SilentlyContinue) {
@@ -90,15 +166,23 @@ if (-not (Test-Path $VPy)) {
   if ($PyExe) { Run $PyExe ($PyArgs + @("-m", "venv", ".venv")) }
   else { Run $Uv @("venv", "--quiet", "--seed", "--python", "3.12", ".venv") }
 }
-Run $VPy @("-m", "pip", "install", "--quiet", "--upgrade", "pip")
-Run $VPy @("-m", "pip", "install", "--quiet", "-r", "requirements.txt")
-Ok "edge-tts, Pillow, mcp installés"
+if (Fresh "requirements.txt" ".venv\.mop-req") { Ok "modules Python déjà à jour" }
+else {
+  Run $VPy @("-m", "pip", "install", "--quiet", "--upgrade", "pip")
+  Run $VPy @("-m", "pip", "install", "--quiet", "-r", "requirements.txt")
+  Stamp "requirements.txt" ".venv\.mop-req"
+  Ok "edge-tts, Pillow, mcp installés"
+}
 
 # ---------------------------------------------------------------- node
 Step "3/7 Dépendances Node (Remotion)"
-if (Test-Path "package-lock.json") { Run "npm.cmd" @("ci", "--no-audit", "--no-fund", "--loglevel=error") }
-else { Run "npm.cmd" @("install", "--no-audit", "--no-fund", "--loglevel=error") }
-Ok "Remotion installé"
+if ((Test-Path "node_modules\@remotion\cli") -and (Fresh "package-lock.json" "node_modules\.mop-lock")) { Ok "Remotion déjà à jour" }
+else {
+  if (Test-Path "package-lock.json") { Run "npm.cmd" @("ci", "--no-audit", "--no-fund", "--loglevel=error") }
+  else { Run "npm.cmd" @("install", "--no-audit", "--no-fund", "--loglevel=error") }
+  Stamp "package-lock.json" "node_modules\.mop-lock"
+  Ok "Remotion installé"
+}
 
 Step "4/7 Navigateur de rendu (Chrome Headless Shell)"
 if ((Quiet "node" @("node_modules\@remotion\cli\remotion-cli.js", "browser", "ensure")) -eq 0) { Ok "navigateur prêt" } else { Warn "téléchargement impossible pour l'instant : retenté au premier rendu" }
@@ -106,9 +190,17 @@ if ((Quiet "node" @("node_modules\@remotion\cli\remotion-cli.js", "browser", "en
 # ---------------------------------------------------------------- desktop app
 Step "5/7 App de bureau (Mange ou Passe Studio)"
 $AppOk = $false
-$npmVerb = if (Test-Path "app\package-lock.json") { "ci" } else { "install" }
-& npm.cmd $npmVerb --prefix app --no-audit --no-fund --loglevel=error
-if ($LASTEXITCODE -eq 0) {
+$AppDeps = $false
+if ($SkipApp) {
+  Ok "ignorée (installation sans l'app)"
+  if (Test-Path "app\node_modules\electron") { Write-Host "    l'app déjà installée reste là ; pour la retirer : node app\setup.cjs --remove" }
+} elseif ((Test-Path "app\node_modules\electron") -and (Fresh "app\package-lock.json" "app\node_modules\.mop-lock")) { $AppDeps = $true }
+else {
+  $npmVerb = if (Test-Path "app\package-lock.json") { "ci" } else { "install" }
+  & npm.cmd $npmVerb --prefix app --no-audit --no-fund --loglevel=error
+  if ($LASTEXITCODE -eq 0) { $AppDeps = $true; Stamp "app\package-lock.json" "app\node_modules\.mop-lock" }
+}
+if ($AppDeps) {
   # npm 11 may skip Electron's postinstall: install.js downloads the binary when it is missing
   & node "app\node_modules\electron\install.js"
   if ($LASTEXITCODE -eq 0) {
@@ -117,7 +209,7 @@ if ($LASTEXITCODE -eq 0) {
     if ($LASTEXITCODE -eq 0) { Ok "app installée" } else { Warn "app installée, mais sans raccourci : lance-la avec .\mop app" }
   }
 }
-if (-not $AppOk) { Warn "installation de l'app impossible pour l'instant (réseau ?) : relance install.cmd plus tard" }
+if (-not $AppOk -and -not $SkipApp) { Warn "installation de l'app impossible pour l'instant (réseau ?) : relance install.cmd plus tard" }
 
 # ---------------------------------------------------------------- config
 Step "6/7 Configuration"
@@ -138,16 +230,19 @@ if ($Test) {
   Run "node" @("scripts\make.mjs", "episodes\demo.json")
 }
 
+if ($Relaunch -and $AppOk) { Start-Process -FilePath "node" -ArgumentList @("scripts\mop.mjs", "app") -WorkingDirectory $Root -WindowStyle Hidden }
+
 $J = ($VPy -replace '\\', '\\'); $S = ($Server -replace '\\', '\\')
 Write-Host ""
-Step "Installation terminée"
+if ($Update) { Step "Mise à jour terminée" } else { Step "Installation terminée" }
 Write-Host @"
 
   Aller dans le dossier : cd "$Root"
-  App de bureau :        $(if ($AppOk) { "« Mange ou Passe Studio » dans le menu Démarrer et sur le Bureau (ou .\mop app)" } else { "non installée : relance install.cmd" })
+  App de bureau :        $(if ($AppOk) { "« Mange ou Passe Studio » dans le menu Démarrer et sur le Bureau (ou .\mop app)" } else { "non installée (relance install.cmd pour l'ajouter)" })
   Créer une vidéo :      .\mop make episodes\demo.json
   Vidéo aléatoire :      .\mop make --random 8 --category desserts
   Éditeur visuel :       .\mop studio
+  Mettre à jour :        .\mop update        (ou install.cmd pour le menu)
 
   Serveur MCP (agents IA)
     Claude Code :        claude mcp add eat-or-pass -- "$VPy" "$Server"

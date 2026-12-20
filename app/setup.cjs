@@ -3,6 +3,7 @@
  * Adds "Mange ou Passe Studio" to the system's app launcher. Called by the installers.
  *   node app/setup.cjs            create or refresh the shortcut
  *   node app/setup.cjs --remove   take it away
+ *   node app/setup.cjs --force    rebuild it even when nothing changed
  * macOS:   ~/Applications/Mange ou Passe Studio.app (a renamed copy of Electron.app that opens this folder)
  * Linux:   ~/.local/share/applications/mange-ou-passe-studio.desktop
  * Windows: Start menu and Desktop shortcuts
@@ -21,15 +22,24 @@ const remove = process.argv.includes("--remove");
 function electronPath() {
   try { return require(path.join(APP, "node_modules", "electron")); } catch { return null; }
 }
+function readVersion(bundle) {
+  try { return /<key>CFBundleVersion<\/key>\s*<string>([^<]+)/.exec(fs.readFileSync(path.join(bundle, "Contents", "Info.plist"), "utf8"))[1]; } catch { return "?"; }
+}
 const run = (cmd, args, opts = {}) => spawnSync(cmd, args, { stdio: "pipe", encoding: "utf8", ...opts });
 
 function mac() {
   const dest = path.join(os.homedir(), "Applications", `${NAME}.app`);
+  const exe = electronPath();
+  const src = exe && path.resolve(exe, "..", "..", ".."); // .../Electron.app/Contents/MacOS/Electron -> .../Electron.app
+  // same Electron, same folder, same icon: keep the copy (it may be running, during an update from the app)
+  const mark = path.join(dest, "Contents", "Resources", "app", "mop-stamp.json");
+  const want = !remove && exe && fs.existsSync(exe) && JSON.stringify({
+    electron: readVersion(src), app: APP, icon: fs.statSync(path.join(ICONS, "icon.icns")).size,
+  });
+  if (want && !process.argv.includes("--force") && fs.existsSync(mark) && fs.readFileSync(mark, "utf8") === want) return dest;
   fs.rmSync(dest, { recursive: true, force: true });
   if (remove) return dest;
-  const exe = electronPath();
   if (!exe || !fs.existsSync(exe)) throw new Error("Electron absent : lance npm install dans app/");
-  const src = path.resolve(exe, "..", "..", ".."); // .../Electron.app/Contents/MacOS/Electron -> .../Electron.app
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   // -c clones on APFS: no extra disk space
   if (run("cp", ["-Rc", src, dest]).status !== 0 && run("cp", ["-R", src, dest]).status !== 0) throw new Error("copie de Electron.app impossible");
@@ -46,6 +56,7 @@ function mac() {
   fs.mkdirSync(stub, { recursive: true });
   fs.writeFileSync(path.join(stub, "package.json"), JSON.stringify({ name: "mange-ou-passe-studio", productName: NAME, main: "index.js" }, null, 2));
   fs.writeFileSync(path.join(stub, "index.js"), `require(${JSON.stringify(path.join(APP, "main.cjs"))});\n`);
+  fs.writeFileSync(mark, want);
   // the copy changed, so sign it again (ad hoc) or macOS refuses to open it
   run("xattr", ["-cr", dest]);
   const sig = run("codesign", ["--force", "--deep", "--sign", "-", dest]);

@@ -113,7 +113,19 @@ function sideHTML() {
   <button class="navlink" data-act="go" data-v="renders" data-anchor="mcp">${I.mcp}Agents MCP<span class="dot ${S.mcp && S.mcp.running ? "on" : ""}" title="${S.mcp && S.mcp.running ? "serveur HTTP actif" : "serveur HTTP arrêté"}"></span></button>
   <h2 class="hd" style="margin-top:24px">Épisodes</h2>
   <div class="eplist">${S.episodes.map((e) => `<button class="ep nodrag" data-act="open" data-id="${esc(e.id)}" ${S.ep && S.ep.id === e.id && S.view === "studio" ? 'aria-current="true"' : ""}>${esc(e.title)}<small>${e.count} aliments${e.agent ? " · créé par un agent" : e.video ? " · rendu" : ""}</small></button>`).join("") || '<div class="muted small" style="padding:8px 14px">Aucun épisode</div>'}</div>
+  ${updLine()}
   <button class="gb nodrag" style="margin-top:10px" data-act="newSheet">+ Nouvel épisode</button>`;
+}
+const short = (sha) => (sha ? sha.slice(0, 7) : "inconnue");
+function updLine() {
+  const u = S.upd;
+  if (!u) return "";
+  if (u.state === "available") return `<button class="upd pill nodrag" data-act="updSheet">${I.renders}Mise à jour disponible</button>`;
+  if (u.state === "updating") return `<button class="upd pill busy nodrag" data-act="updSheet"><span class="spin dark"></span>Mise à jour en cours…</button>`;
+  if (u.state === "done") return `<button class="upd pill ok nodrag" data-act="updRestart">Redémarrer l’app</button>`;
+  if (u.state === "failed") return `<button class="upd pill bad nodrag" data-act="updSheet">Mise à jour échouée</button>`;
+  const label = u.state === "checking" ? "recherche…" : u.state === "uptodate" ? "à jour" : u.state === "error" ? "vérification impossible" : "";
+  return `<button class="upd nodrag" data-act="updSheet">Version ${short(u.local)}${label ? ` · ${label}` : ""}</button>`;
 }
 
 // ------------------------------------------------------------------ studio
@@ -338,8 +350,40 @@ function drawSheet() {
       <video src="${esc(S.sheet.url)}" controls autoplay style="height:min(70vh,720px);aspect-ratio:9/16;border-radius:26px;background:#000"></video>
       <div style="display:flex;gap:8px"><button class="gb" data-act="show" data-p="${esc(S.sheet.path)}">Afficher dans le dossier</button><button class="pb" data-act="closeSheet">Fermer</button></div></div></div>`;
   }
+  if (S.sheet.type === "update") L.innerHTML = updSheetHTML();
   const first = keep ? L.querySelector(`[data-key="${keep}"]`) : L.querySelector("input[type=search]");
   if (first && document.activeElement !== first) { first.focus(); if (first.setSelectionRange && first.value) first.setSelectionRange(first.value.length, first.value.length); }
+}
+
+function updSheetHTML() {
+  const u = S.upd || {};
+  const day = (d) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  const head = {
+    idle: "Pas encore vérifié", checking: "Recherche d'une nouvelle version…", uptodate: "Tu as la dernière version",
+    available: `${u.ahead > 1 ? `${u.ahead} nouveautés` : "Une nouveauté"} sur GitHub`, updating: "Installation de la mise à jour…",
+    done: "Mise à jour installée : redémarre l'app pour l'utiliser", failed: "La mise à jour a échoué", error: "Vérification impossible",
+  }[u.state] || "";
+  const appFiles = (u.files || []).some((f) => f.startsWith("app/"));
+  const opt = (v, l, cur) => `<option value="${v}" ${String(cur) === String(v) ? "selected" : ""}>${l}</option>`;
+  const log = (u.log || []).length && ["updating", "done", "failed"].includes(u.state);
+  const main = u.state === "available" ? `<button class="pb" data-act="updRun">Mettre à jour</button>`
+    : u.state === "done" ? `<button class="pb" data-act="updRestart">Redémarrer</button>`
+    : u.state === "failed" ? `<button class="pb" data-act="updRun">Réessayer</button>` : "";
+  return `<div class="backdrop" data-act="closeSheet"><div class="sheet g" role="dialog" aria-modal="true" aria-label="Mises à jour" data-stop>
+    <h2>Mises à jour</h2>
+    <div class="grp">
+      <div class="row"><span class="lbl"><b>${esc(head)}</b><span class="muted small" style="display:block">${u.error ? esc(u.error) : `Version installée ${short(u.local)}${u.remote ? ` · GitHub ${short(u.remote.sha)} du ${day(u.remote.date)}` : ""}${u.checkedAt ? ` · vérifié ${when(u.checkedAt)}` : ""}`}</span></span>
+        ${u.state === "checking" || u.state === "updating" ? '<span class="spin dark"></span>' : ""}</div>
+      ${u.state === "available" ? u.commits.map((c) => `<div class="row"><span class="lbl">${esc(c.message)}</span><span class="muted small">${day(c.date)}</span></div>`).join("") : ""}
+    </div>
+    ${u.state === "available" ? `<p class="muted small" style="margin:0">${u.platform === "win32" ? "L'app se ferme, la mise à jour s'installe dans une fenêtre à part, puis l'app se rouvre." : `L'installeur récupère la nouvelle version et ne réinstalle que ce qui a changé${appFiles ? ", puis tu redémarres l'app" : ""}.`}</p>` : ""}
+    ${log ? `<pre class="code" id="updlog" style="max-height:220px;overflow:auto">${esc(u.log.join("\n"))}</pre>` : ""}
+    <div class="grp">
+      <label class="row"><span class="lbl">Mises à jour</span><select class="field" data-set="upd.mode">${opt("auto", "Installer automatiquement", u.mode)}${opt("notify", "Me prévenir", u.mode)}${opt("off", "Ne pas vérifier", u.mode)}</select></label>
+      <label class="row"><span class="lbl">Vérifier sur GitHub</span><select class="field" data-set="upd.every" ${u.mode === "off" ? "disabled" : ""}>${opt(1, "toutes les heures", u.every)}${opt(6, "toutes les 6 heures", u.every)}${opt(24, "une fois par jour", u.every)}${opt(168, "une fois par semaine", u.every)}</select></label>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="gb" data-act="updCheck" ${["checking", "updating"].includes(u.state) ? "disabled" : ""}>Vérifier maintenant</button><button class="gb" data-act="closeSheet">Fermer</button>${main}</div>
+  </div></div>`;
 }
 
 // ------------------------------------------------------------------ video in the phone
@@ -490,6 +534,13 @@ const A = {
     const t = [S.mcp.snippets.desktop, S.mcp.snippets.code, S.mcp.snippets.http][S.mcpTab];
     await call("clipboard:write", t); toast("Copié");
   },
+  updSheet: () => { S.sheet = { type: "update" }; drawSheet(); },
+  updCheck: async () => { S.upd = await call("update:check"); drawSheet(); },
+  updRun: async () => {
+    try { S.upd = await call("update:run"); } catch (e) { toast(e.message, true); }
+    if (S.sheet && S.sheet.type === "update") drawSheet(); else { S.sheet = { type: "update" }; drawSheet(); }
+  },
+  updRestart: () => call("update:restart"),
   installDesktop: async () => {
     const r = await call("mcp:installDesktop");
     S.mcp = await call("mcp:status"); draw();
@@ -507,6 +558,7 @@ function setValue(path, el) {
   if (scope === "new") { S.sheet[key === "cat" ? "cat" : "count"] = v; return el.type === "range" ? "out" : null; }
   if (path === "pexels") return "pexels";
   if (path === "mcp.on") return "mcp";
+  if (scope === "upd") return "upd";
   if (!S.ep) return;
   if (scope === "theme") { S.ep.theme = { ...(S.ep.theme || {}), [key]: v }; return "save"; }
   if (scope === "ep") {
@@ -548,6 +600,7 @@ document.addEventListener("change", async (ev) => {
   const k = el.dataset.set;
   if (k === "pexels") { if (el.value.trim()) { S.init.pexels = await call("env:pexels", el.value); toast("Clé Pexels enregistrée"); el.value = ""; draw(); } return; }
   if (k === "mcp.on") { S.mcp = await call(el.checked ? "mcp:start" : "mcp:stop"); draw(); return; }
+  if (k.startsWith("upd.")) { S.upd = await call("update:settings", { [k.slice(4)]: el.value }); drawSheet(); return; }
   if (k.startsWith("add.") || k.startsWith("new.")) return;
   if (el.tagName === "SELECT" || el.type === "checkbox" || el.type === "range" || el.type === "color" || k === "item.name") draw();
 });
@@ -601,6 +654,20 @@ api.on("render:done", async (d) => {
 });
 api.on("mcp:status", (m) => { S.mcp = m; if (m.error) toast("Serveur MCP arrêté : " + m.error, true); drawSoon(0); });
 api.on("fs:changed", () => refreshLists());
+api.on("update:status", (u) => {
+  const was = S.upd && S.upd.state;
+  S.upd = u; drawSoon(0);
+  if (S.sheet && S.sheet.type === "update") drawSheet();
+  if (u.state === "available" && was !== "available" && u.mode === "notify") toast("Mise à jour disponible : clique en bas de la barre latérale");
+});
+api.on("update:log", (line) => {
+  if (!S.upd) return;
+  S.upd.log.push(line);
+  const pre = $("#updlog");
+  if (pre) { pre.textContent += "\n" + line; pre.scrollTop = pre.scrollHeight; }
+  else if (S.sheet && S.sheet.type === "update") drawSheet();
+});
+api.on("update:open", () => { S.sheet = { type: "update" }; drawSheet(); });
 
 // ------------------------------------------------------------------ start
 (async () => {
@@ -608,6 +675,7 @@ api.on("fs:changed", () => refreshLists());
   S.init = await call("app:init");
   S.job = S.init.job;
   S.mcp = await call("mcp:status");
+  S.upd = await call("update:status");
   S.seen = Date.now();
   await refreshLists();
   if (!S.init.pythonOk || !S.init.remotionOk) toast("Moteur incomplet : relance l'installeur (install.sh ou install.cmd).", true);

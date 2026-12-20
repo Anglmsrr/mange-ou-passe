@@ -421,6 +421,10 @@ const handlers = {
   "shell:show": (_e, p) => { if (path.resolve(p).startsWith(ROOT)) shell.showItemInFolder(p); return true; },
   "shell:open": (_e, p) => (path.resolve(p).startsWith(ROOT) ? shell.openPath(p) : ""),
 };
+// updates from GitHub (polling, install, restart)
+const updates = require("./updater.cjs")({ root: ROOT, send, busy: () => !!job, beforeUpdate: () => mcpStop() });
+Object.assign(handlers, updates.handlers);
+
 for (const [ch, fn] of Object.entries(handlers)) {
   ipcMain.handle(ch, async (...a) => {
     try { return { ok: true, data: await fn(...a) }; } catch (e) { return { ok: false, error: e.message || String(e) }; }
@@ -465,5 +469,5 @@ else {
   app.whenReady().then(() => { createWindow(); watch(); });
   app.on("activate", () => { if (!BrowserWindow.getAllWindows().length) createWindow(); });
   app.on("window-all-closed", () => { if (!MAC) app.quit(); });
-  app.on("before-quit", () => { killTree(mcpChild); if (job) killTree(job.child); });
+  app.on("before-quit", () => { updates.onQuit(); killTree(mcpChild); if (job) killTree(job.child); });
 }

@@ -17,6 +17,11 @@ const table = {
   timeline: node("scripts/timeline.mjs", args),
   categories: [py, [join(root, "scripts", "build_episode.py"), "--list-categories"]],
   mcp: [py, [join(root, "mcp_server.py"), ...args]],
+  // --no-app / --app / --test work on every system
+  update: win
+    ? ["powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", join(root, "install.ps1"), "-Update",
+        ...args.map((x) => ({ "--no-app": "-NoApp", "--app": "-App", "--test": "-Test" })[x] || x)]]
+    : ["bash", [join(root, "install.sh"), "--update", ...args]],
 };
 if (cmd === "app") {
   let exe;
@@ -27,7 +32,8 @@ if (cmd === "app") {
 }
 if (!table[cmd]) {
   console.log("Usage: mop make episodes/demo.json | mop make --random 8 --category bizarre | mop studio |");
-  console.log("       mop categories | mop timeline <id> | mop mcp [--http --port 8765] | mop app");
+  console.log("       mop categories | mop timeline <id> | mop mcp [--http --port 8765] | mop app |");
+  console.log("       mop update [--no-app]");
   process.exit(cmd === "help" ? 0 : 1);
 }
 const [exe, a] = table[cmd];

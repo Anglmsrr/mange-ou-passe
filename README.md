@@ -61,8 +61,13 @@ irm https://raw.githubusercontent.com/Anglmsrr/mange-ou-passe/main/get.ps1 | iex
 
 La commande télécharge le projet dans un dossier `mange-ou-passe` (avec git, ou en archive si git est absent),
 puis lance l'installeur. Relancée plus tard, elle met le projet à jour.
-Pour rendre aussi la vidéo de démo à la fin : `… | bash -s -- --test` (macOS/Linux) ou `$env:MOP_TEST=1` avant la
-commande (Windows). Autre dossier : `MOP_DIR=mon-dossier` / `$env:MOP_DIR="mon-dossier"`.
+
+| Variante | macOS / Linux | Windows |
+|---|---|---|
+| sans l'app de bureau (scripts + MCP seulement) | `… \| bash -s -- --no-app` | `$env:MOP_ARGS="-NoApp"` avant la commande |
+| sans questions | `… \| bash -s -- --yes` | `$env:MOP_ARGS="-Yes"` |
+| rendre la vidéo de démo à la fin | `… \| bash -s -- --test` | `$env:MOP_TEST=1` |
+| autre dossier | `MOP_DIR=mon-dossier` | `$env:MOP_DIR="mon-dossier"` |
 
 ### Ou à la main
 
@@ -87,6 +92,30 @@ cd mange-ou-passe
 .\install.cmd           # ou double-clic sur install.cmd ; .\install.cmd -Test pour rendre la démo
 ```
 </details>
+
+### Installer ou mettre à jour, avec ou sans l'app
+
+Lancé dans un terminal, l'installeur demande quoi faire :
+
+```
+  1) Installer avec l'app de bureau
+  2) Installer sans l'app (scripts + serveur MCP)
+  3) Mettre à jour avec l'app
+  4) Mettre à jour sans l'app
+```
+
+Ou directement, sans menu :
+
+| | macOS / Linux | Windows |
+|---|---|---|
+| installer | `./install.sh --yes` | `.\install.cmd -Yes` |
+| installer sans l'app | `./install.sh --no-app` | `.\install.cmd -NoApp` |
+| mettre à jour | `./mop update` ou `./install.sh --update` | `mop update` ou `.\install.cmd -Update` |
+| mettre à jour sans l'app | `./mop update --no-app` | `mop update --no-app` |
+
+La mise à jour récupère la dernière version sur GitHub (`git pull`, ou l'archive si le projet n'est pas un dépôt git),
+puis ne réinstalle que ce qui a changé (modules Python, Remotion, app). Le choix « sans l'app » est retenu pour les
+mises à jour suivantes ; `--app` / `-App` le remet. Tes épisodes, vidéos, images et ton `.env` ne sont pas touchés.
 
 L'installeur crée l'environnement Python (`.venv`), installe Remotion, télécharge le navigateur de rendu, installe
 l'app de bureau **Mange ou Passe Studio**, crée `.env` et `.mcp.json`, vérifie tout, puis affiche les commandes MCP
@@ -117,6 +146,19 @@ Lancer l'app :
 
 Recréer ou retirer les raccourcis : `node app/setup.cjs` / `node app/setup.cjs --remove`.
 
+**Mises à jour automatiques.** L'app vérifie régulièrement le dépôt GitHub (toutes les 6 h par défaut). Quand une
+nouvelle version existe, un bouton « Mise à jour disponible » apparaît en bas de la barre latérale, avec la liste des
+changements. Dans la fenêtre **Mises à jour** (clic sur la version en bas de la barre latérale) :
+
+- **Installer automatiquement** : la mise à jour s'installe toute seule, puis l'app propose de redémarrer
+  (Windows : elle s'installe à la fermeture de l'app) ;
+- **Me prévenir** (par défaut) : notification, et tu choisis quand cliquer sur « Mettre à jour » ;
+- **Ne pas vérifier** ;
+- fréquence : toutes les heures, 6 heures, une fois par jour ou par semaine, et « Vérifier maintenant ».
+
+La mise à jour lance l'installeur en mode mise à jour, avec son journal en direct. Sous Windows, l'app se ferme, la
+mise à jour se fait dans une fenêtre à part, puis l'app se rouvre. Une mise à jour n'est jamais lancée pendant un rendu.
+
 ---
 
 ## 🎬 Utilisation
@@ -133,6 +175,7 @@ Dans le dossier du projet, le lanceur `mop` fait tout (Windows : `.\mop` ou `mop
 ./mop categories                                    # les 17 catégories du dataset
 ./mop app                                           # ouvre l'app de bureau
 ./mop mcp                                           # lance le serveur MCP
+./mop update                                        # met à jour depuis GitHub
 ```
 
 `mop` utilise le Node.js installé dans `.tools/` s'il y en a un. Si Node est déjà sur ta machine,
@@ -283,3 +326,4 @@ Timeline d'un épisode préparé : `node scripts/timeline.mjs <id>`.
 | Rendu Linux : bibliothèque manquante | `sudo apt install libnss3 libgbm-dev libasound2 libatk-bridge2.0-0 libcups2 libxkbcommon-dev` |
 | Emojis en carrés (Linux) | `sudo apt install fonts-noto-color-emoji` |
 | Pas de voix | edge-tts a besoin d'internet |
+| Mise à jour refusée par git (fichiers modifiés en conflit) | `git status`, range tes modifs, puis `./mop update` |
