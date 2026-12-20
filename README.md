@@ -163,6 +163,7 @@ Dans le dossier du projet, le lanceur `mop` fait tout (Windows : `.\mop` ou `mop
 | `transitions` | les 6 | liste parmi `slide`, `slide-up`, `wipe`, `flip`, `iris`, `clock`, `fade`, `none` |
 | `captionWords` | `4` | mots max à l'écran |
 | `showHeader`, `showNumber` | `true`, `true` | barre de progression, pastille #N |
+| `zoom` | `0.7` | taille du contenu ; il reste hors de l'interface TikTok (onglets, boutons, légende). `1` = plein cadre |
 | `music`, `musicVolume`, `sfxVolume` | –, `0.12`, `1.0` | musique (fichier, URL), volumes |
 | `imageFit`, `cutout` | `cover`, `false` | cadrage et détourage des photos |
 
@@ -258,12 +259,3 @@ Timeline d'un épisode préparé : `node scripts/timeline.mjs <id>`.
 | Rendu Linux : bibliothèque manquante | `sudo apt install libnss3 libgbm-dev libasound2 libatk-bridge2.0-0 libcups2 libxkbcommon-dev` |
 | Emojis en carrés (Linux) | `sudo apt install fonts-noto-color-emoji` |
 | Pas de voix | edge-tts a besoin d'internet |
-
----
-
-## 📜 Crédits
-
-- **Photos** : `public/episodes/<id>/CREDITS.txt` liste l'auteur et la source de chaque photo.
-- **Voix** : voix neuronales Microsoft via [edge-tts](https://github.com/rany2/edge-tts) (service en ligne).
-- **Vidéo** : [Remotion](https://www.remotion.dev).
-- **Bruitages** : synthétisés par le code.

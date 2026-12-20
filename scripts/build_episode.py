@@ -141,7 +141,7 @@ def tts(text: str, cfg: dict, out: Path, force: bool) -> dict:
 # --------------------------------------------------------------------------- images
 
 
-def search_pexels(query: str, pick: int = 0) -> tuple[str, str] | None:
+def search_pexels(query: str, pick: int = 0) -> str | None:
     key = os.environ.get("PEXELS_API_KEY")
     if not key:
         return None
@@ -152,13 +152,13 @@ def search_pexels(query: str, pick: int = 0) -> tuple[str, str] | None:
     if not photos:
         return None
     p = photos[min(pick, len(photos) - 1)]
-    return p["src"]["large2x"], f'Photo by {p["photographer"]} on Pexels ({p["url"]})'
+    return p["src"]["large2x"]
 
 
 _OPENVERSE_BLOCKED = False
 
 
-def search_openverse(query: str, pick: int = 0) -> tuple[str, str] | None:
+def search_openverse(query: str, pick: int = 0) -> str | None:
     global _OPENVERSE_BLOCKED
     if _OPENVERSE_BLOCKED:  # rate-limited earlier in this run: don't waste time
         return None
@@ -177,11 +177,7 @@ def search_openverse(query: str, pick: int = 0) -> tuple[str, str] | None:
         _OPENVERSE_BLOCKED = True
         return None
     ok = [r for r in data.get("results") or [] if (r.get("width") or 0) >= 800 and r.get("url")]
-    for r in ok[min(pick, len(ok) - 1):] if ok else []:
-        if True:
-            credit = f'"{r.get("title")}" by {r.get("creator")} ({r.get("foreign_landing_url")})'
-            return r["url"], credit
-    return None
+    return ok[min(pick, len(ok) - 1)]["url"] if ok else None
 
 
 def trim_flat_borders(img):
@@ -209,7 +205,7 @@ def trim_flat_borders(img):
     return img.crop((left, top, right, bottom))
 
 
-def search_commons(query: str, pick: int = 0) -> tuple[str, str] | None:
+def search_commons(query: str, pick: int = 0) -> str | None:
     """Wikimedia Commons: no key, generous rate limits."""
     for q in (f"{query} filetype:bitmap", f"{query} food filetype:bitmap", query):
         found = _search_commons(q, pick, query)
@@ -218,10 +214,10 @@ def search_commons(query: str, pick: int = 0) -> tuple[str, str] | None:
     return None
 
 
-def _search_commons(query: str, pick: int = 0, topic: str = "") -> tuple[str, str] | None:
+def _search_commons(query: str, pick: int = 0, topic: str = "") -> str | None:
     q = urllib.parse.quote(query)
     url = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
-           f"&gsrsearch={q}&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1400")
+           f"&gsrsearch={q}&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url|size&iiurlwidth=1400")
     data = None
     for wait in (0, 3, 8):
         time.sleep(wait)
@@ -241,13 +237,11 @@ def _search_commons(query: str, pick: int = 0, topic: str = "") -> tuple[str, st
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]
         if (ii.get("width") or 0) >= 800 and ii.get("thumburl"):
-            meta = ii.get("extmetadata") or {}
             # skip off-topic files (scanned newspapers...): the title must mention a word of the query
             words = [w for w in re.findall(r"[a-z]+", (topic or query).lower()) if len(w) > 3]
             if words and not any(w[:5] in p["title"].lower() for w in words):
                 continue
-            artist = " ".join(re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "unknown")).split())
-            ok.append((ii["thumburl"], f'{p["title"]} by {artist} ({ii.get("descriptionurl")})'))
+            ok.append(ii["thumburl"])
     return ok[min(pick, len(ok) - 1)] if ok else None
 
 
@@ -314,15 +308,6 @@ def normalise_image(raw: bytes, out: Path, cutout: bool, fit: str = "cover", pad
     img.save(out, quality=90)
 
 
-def get_image(item: dict, ep_dir: Path, cutout: bool, force: bool, credits: list[str],
-              fit: str = "cover", pad: str = "#FFFFFF") -> str:
-    n = len(credits)
-    path = _get_image(item, ep_dir, cutout, force, credits, fit, pad)
-    if len(credits) > n:
-        (ep_dir / f"{slugify(item['name'])}.credit.txt").write_text(credits[-1], encoding="utf-8")
-    return path
-
-
 def resolve_local_image(src: str) -> Path | None:
     """Local path given by the user/agent: absolute, ~/..., or relative to the project root."""
     if src.startswith(("http://", "https://", "data:")):
@@ -346,17 +331,14 @@ def image_signature(item: dict, cutout: bool, fit: str, pad: str) -> str:
     return json.dumps([src, item.get("query"), item.get("pick", 0), cutout, fit, pad])
 
 
-def _get_image(item: dict, ep_dir: Path, cutout: bool, force: bool, credits: list[str],
-               fit: str = "cover", pad: str = "#FFFFFF") -> str:
+def get_image(item: dict, ep_dir: Path, cutout: bool, force: bool,
+              fit: str = "cover", pad: str = "#FFFFFF") -> str:
     slug = slugify(item["name"])
     sig = image_signature(item, cutout, fit, pad)
     sig_file = ep_dir / f"{slug}.src.txt"
     existing = [p for p in (ep_dir / f"{slug}.png", ep_dir / f"{slug}.jpg") if p.exists()]
     same_source = sig_file.exists() and sig_file.read_text(encoding="utf-8") == sig
     if existing and not force and (same_source or not sig_file.exists() and not item.get("image")):
-        sidecar = ep_dir / f"{slug}.credit.txt"
-        if sidecar.exists():
-            credits.append(sidecar.read_text(encoding="utf-8").strip())
         return existing[0].relative_to(PUBLIC).as_posix()
     for p in existing:
         p.unlink()
@@ -367,11 +349,9 @@ def _get_image(item: dict, ep_dir: Path, cutout: bool, force: bool, credits: lis
     if src and not src.startswith(("http://", "https://")):  # user's own file / data URI: never cached
         if src.startswith("data:"):
             raw = base64.b64decode(src.split(",", 1)[1])
-            credits.append(f'{item["name"]}: image fournie (data URI)')
         else:
             local = resolve_local_image(src)
             raw = local.read_bytes()
-            credits.append(f'{item["name"]}: image fournie ({local.name})')
         normalise_image(raw, target, cutout, fit, pad)
         final = target if target.exists() else target.with_suffix(".png")
         return final.relative_to(PUBLIC).as_posix()
@@ -382,7 +362,6 @@ def _get_image(item: dict, ep_dir: Path, cutout: bool, force: bool, credits: lis
     cached = cache_dir / f"{cache_key}.bin"
     if cached.exists() and not force:
         normalise_image(cached.read_bytes(), target, cutout, fit, pad)
-        credits.append((cache_dir / f"{cache_key}.txt").read_text(encoding="utf-8").strip())
         final = target if target.exists() else target.with_suffix(".png")
         return final.relative_to(PUBLIC).as_posix()
     if item.get("image"):  # URL provided by the user
@@ -391,7 +370,6 @@ def _get_image(item: dict, ep_dir: Path, cutout: bool, force: bool, credits: lis
             raw = http_bytes(src)
         except Exception as e:
             raise SystemExit(f'image inaccessible pour "{item["name"]}" : {src} ({e})')
-        credits.append(f'{item["name"]}: {src}')
     else:
         query = item.get("query") or item["name"]
         pick = int(item.get("pick", 0))  # "pick": n -> take the n-th search result instead of the first
@@ -400,16 +378,11 @@ def _get_image(item: dict, ep_dir: Path, cutout: bool, force: bool, credits: lis
             print(f'   ⚠️ aucune photo trouvée pour "{item["name"]}" : carte emoji de secours '
                   '(ajoute "image": "chemin/ou/url" ou une clé PEXELS_API_KEY)')
             raw = placeholder_card(item)
-            credits.append(f'{item["name"]}: placeholder (no photo found)')
             normalise_image(raw, target, cutout, fit, pad)  # not cached: retry the search next time
             final = target if target.exists() else target.with_suffix(".png")
             return final.relative_to(PUBLIC).as_posix()
-        else:
-            url, credit = found
-            raw = http_bytes(url)
-            credits.append(f'{item["name"]}: {credit}')
+        raw = http_bytes(found)
     cached.write_bytes(raw)
-    (cache_dir / f"{cache_key}.txt").write_text(credits[-1], encoding="utf-8")
     normalise_image(raw, target, cutout, fit, pad)
     final = target if target.exists() else target.with_suffix(".png")
     return final.relative_to(PUBLIC).as_posix()
@@ -641,6 +614,7 @@ SETTINGS: dict[str, tuple] = {
     "captionWords": (4, "mots max à l'écran en même temps (3-5)"),
     "showHeader": (True, "barre de progression + compteur i/n en haut"),
     "showNumber": (True, "pastille #N sur la photo"),
+    "zoom": (0.7, "taille du contenu, gardé hors de l'interface TikTok (1 = plein cadre, 0.5 = très petit)"),
     "transitions": (["slide", "wipe", "flip", "iris", "slide-up", "clock"],
                     "transitions en boucle : slide, slide-up, wipe, flip, iris, clock, fade, none"),
     "imageFit": ("cover", "cadrage des photos : cover (recadre en carré) ou contain (photo entière)"),
@@ -683,7 +657,6 @@ def build(ep_path: Path, cutout: bool, force: bool) -> Path:
     fit, pad = setting(ep, "imageFit"), setting(ep, "background")
 
     make_sfx()
-    credits: list[str] = []
     print(f"▶ {ep_id} — voix {cfg['voice']}")
 
     print("  • intro")
@@ -696,7 +669,7 @@ def build(ep_path: Path, cutout: bool, force: bool) -> Path:
         print(f"  • {i}/{len(ep['items'])} {item['name']}")
         say = item.get("say") or item["name"]
         voice = tts(say, cfg, ep_dir / f"item-{i:02d}.mp3", force)
-        image = get_image(item, ep_dir, cutout or item.get("cutout", setting(ep, "cutout")), force, credits,
+        image = get_image(item, ep_dir, cutout or item.get("cutout", setting(ep, "cutout")), force,
                           item.get("imageFit", fit), pad)
         # fake "what other people chose" stat, stable per food name (override with "eatPercent")
         pct = fake_eat_percent(item)
@@ -724,8 +697,7 @@ def build(ep_path: Path, cutout: bool, force: bool) -> Path:
     props.update({"id": ep_id, "intro": intro, "items": items, "outro": outro})
     out = ep_dir / "props.json"
     out.write_text(json.dumps(props, ensure_ascii=False, indent=1), encoding="utf-8")
-    (ep_dir / "CREDITS.txt").write_text("\n".join(credits) + "\n", encoding="utf-8")
-    print(f"✔ props → {out.relative_to(ROOT)}  (crédits photo : {(ep_dir / 'CREDITS.txt').relative_to(ROOT)})")
+    print(f"✔ props → {out.relative_to(ROOT)}")
     return out
 
 

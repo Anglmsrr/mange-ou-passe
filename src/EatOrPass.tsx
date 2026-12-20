@@ -10,7 +10,7 @@ import { clockWipe } from "@remotion/transitions/clock-wipe";
 import { fade } from "@remotion/transitions/fade";
 import { none } from "@remotion/transitions/none";
 import type { CompProps } from "./types";
-import { Header, IntroScene, ItemScene, OutroScene } from "./components/Scenes";
+import { Header, IntroScene, ItemScene, OutroScene, Stage } from "./components/Scenes";
 import { TRANSITION_FRAMES, sceneLengths, sceneStarts } from "./timing";
 
 export const EatOrPass: React.FC<CompProps> = ({ data: d }) => {
@@ -56,7 +56,7 @@ export const EatOrPass: React.FC<CompProps> = ({ data: d }) => {
   return (
     <AbsoluteFill style={{ background: d.background || "white" }}>
       <TransitionSeries>{scenes}</TransitionSeries>
-      <Header d={d} starts={starts} />
+      <Stage d={d}><Header d={d} starts={starts} /></Stage>
       {d.music ? (
         <Audio
           src={staticFile(d.music)}

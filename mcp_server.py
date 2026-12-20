@@ -261,6 +261,8 @@ def _check_settings(settings: dict) -> dict:
         out[k] = v
     if "captionWords" in out and not 2 <= out["captionWords"] <= 6:
         raise ToolError("captionWords : entre 2 et 6")
+    if "zoom" in out and not 0.4 <= out["zoom"] <= 1:
+        raise ToolError("zoom : entre 0.4 et 1")
     if "fps" in out and not 15 <= out["fps"] <= 60:
         raise ToolError("fps : entre 15 et 60")
     return out
@@ -384,7 +386,7 @@ def create_episode(
     surprises/surprise_rate: random unexpected moments (dramatic zoom, emoji rain, fake stats glitch,
       tapping hand, sticker, voice reaction). seed makes the random food draw reproducible.
     settings: any video parameter from get_settings (theme colours, background, labels, emojis, titles,
-      transitions, captionWords, showHeader, showNumber, music, musicVolume, sfxVolume, fps, pitch, imageFit...).
+      transitions, captionWords, showHeader, showNumber, zoom, music, musicVolume, sfxVolume, fps, pitch, imageFit...).
       Explicit arguments above override the same keys in settings. extra: old name of settings.
     """
     settings = _check_settings({**(extra or {}), **(settings or {})})

@@ -22,6 +22,25 @@ const BASE_SFX = 0.35;
 
 /* ------------------------------------------------------------------ shared bits */
 
+/**
+ * Keeps everything inside TikTok's safe zone: the layout is drawn on the full 1080x1920 canvas, then
+ * scaled down by `zoom` and moved up-left, away from the top tabs, the caption/music block at the
+ * bottom and the like/comment/share column on the right. zoom = 1 is the old full-frame layout.
+ */
+export const Stage: React.FC<{ d: EpisodeData; children: React.ReactNode }> = ({ d, children }) => {
+  const z = Math.min(1, Math.max(0.4, d.zoom ?? 0.7));
+  const t = Math.min(1, (1 - z) / 0.3);
+  // design content spans x 100..980, y 90..1790: centre (540, 940) -> safe-zone centre (~500, ~800)
+  const dx = -40 * t;
+  const dy = -140 * t;
+  if (z === 1) return <AbsoluteFill>{children}</AbsoluteFill>;
+  return (
+    <AbsoluteFill style={{ transformOrigin: "540px 940px", transform: `translate(${dx}px, ${dy}px) scale(${z})` }}>
+      {children}
+    </AbsoluteFill>
+  );
+};
+
 export const WhiteBackground: React.FC<{ pattern?: boolean; color?: string }> = ({ pattern, color }) => {
   const frame = useCurrentFrame();
   return (
@@ -104,6 +123,7 @@ export const IntroScene: React.FC<{ d: EpisodeData }> = ({ d }) => {
       <Sequence from={2}><Audio src={staticFile("sfx/pop.wav")} volume={SFX_VOL} /></Sequence>
       <Sequence from={14}><Audio src={staticFile("sfx/pop.wav")} volume={SFX_VOL} /></Sequence>
       <Sequence from={sec(INTRO_VOICE_DELAY, fps)}><Audio src={staticFile(d.intro.file)} /></Sequence>
+      <Stage d={d}>
 
       {/* floating food emojis: a band above the title and one below it */}
       {ring.map((e, i) => {
@@ -148,6 +168,7 @@ export const IntroScene: React.FC<{ d: EpisodeData }> = ({ d }) => {
       <AbsoluteFill style={{ top: 1360, height: 360, justifyContent: "center" }}>
         <Captions words={d.intro.words} delay={INTRO_VOICE_DELAY} highlight={d.theme.highlight} ink={d.theme.ink} fontSize={78} maxWords={d.captionWords} />
       </AbsoluteFill>
+      </Stage>
     </AbsoluteFill>
   );
 };
@@ -239,6 +260,7 @@ export const ItemScene: React.FC<{ d: EpisodeData; item: Item; index: number }> 
       {ticks.map((f) => (
         <Sequence key={f} from={f} durationInFrames={4}><Audio src={staticFile("sfx/tick.wav")} volume={SFX_VOL * 0.9} /></Sequence>
       ))}
+      <Stage d={d}>
 
       {/* photo */}
       <AbsoluteFill style={{ alignItems: "center", top: 250 }}>
@@ -330,6 +352,7 @@ export const ItemScene: React.FC<{ d: EpisodeData; item: Item; index: number }> 
       {sp?.type === "reaction" && sp.text ? <ReactionBubble start={reactionAt} text={sp.text} /> : null}
       {sp?.type === "rain" ? <EmojiRain start={rStart + 8} emojis={rainEmojis} seed={item.name} /> : null}
       <GlitchLabel active={glitching} />
+      </Stage>
     </AbsoluteFill>
   );
 };
@@ -351,6 +374,7 @@ export const OutroScene: React.FC<{ d: EpisodeData }> = ({ d }) => {
       <WhiteBackground pattern={d.theme.pattern} color={d.background} />
       <Sequence from={2}><Audio src={staticFile("sfx/ding.wav")} volume={SFX_VOL} /></Sequence>
       <Sequence from={sec(INTRO_VOICE_DELAY, fps)}><Audio src={staticFile(d.outro.file)} /></Sequence>
+      <Stage d={d}>
 
       <AbsoluteFill style={{ alignItems: "center", top: 380, fontFamily: FONT, fontWeight: 900 }}>
         <div style={{ fontSize: 150, letterSpacing: -6, color: d.theme.ink, transform: `scale(${title}) rotate(-3deg)` }}>
@@ -382,6 +406,7 @@ export const OutroScene: React.FC<{ d: EpisodeData }> = ({ d }) => {
           {d.handle}
         </AbsoluteFill>
       ) : null}
+      </Stage>
     </AbsoluteFill>
   );
 };

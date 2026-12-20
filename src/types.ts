@@ -56,6 +56,7 @@ export type EpisodeData = {
   captionWords?: number; // max words on screen at once (3-5)
   showHeader?: boolean; // progress bar + "MANGE OU PASSE · i/n"
   showNumber?: boolean; // "#N" badge on the photo
+  zoom?: number; // layout scale kept inside TikTok's safe zone (1 = full frame, default 0.7)
   transitions?: string[]; // cycle of: slide, slide-up, wipe, flip, iris, clock, fade, none
   intro: Voice;
   items: Item[];
