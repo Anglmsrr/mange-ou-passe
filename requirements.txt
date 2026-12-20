@@ -1,0 +1,5 @@
+# Python side of the engine: voice (edge-tts), images (Pillow), MCP server, HTTPS certificates
+edge-tts>=7.0,<8
+pillow>=10.0
+mcp>=2.4,<3
+certifi>=2024.0

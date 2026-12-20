@@ -1,0 +1,4035 @@
+[
+ {
+  "name": "Big Mac",
+  "query": "big mac burger",
+  "emoji": "🍔",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Burger double cheddar",
+  "query": "double cheeseburger",
+  "emoji": "🍔",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Burger au bacon",
+  "query": "bacon burger",
+  "emoji": "🍔",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Nuggets de poulet",
+  "query": "chicken nuggets",
+  "emoji": "🍗",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Frites au cheddar",
+  "query": "cheese fries",
+  "emoji": "🍟",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Frites belges",
+  "query": "belgian fries cone",
+  "emoji": "🍟",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Hot-dog new-yorkais",
+  "query": "new york hot dog",
+  "emoji": "🌭",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Pizza pepperoni",
+  "query": "pepperoni pizza",
+  "emoji": "🍕",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Pizza quatre fromages",
+  "query": "four cheese pizza",
+  "emoji": "🍕",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Tacos français",
+  "query": "french tacos",
+  "emoji": "🌯",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Kebab frites",
+  "query": "doner kebab plate",
+  "emoji": "🥙",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Wrap au poulet croustillant",
+  "query": "chicken wrap",
+  "emoji": "🌯",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Onion rings",
+  "query": "onion rings",
+  "emoji": "🧅",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Milkshake fraise",
+  "query": "strawberry milkshake",
+  "emoji": "🥤",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Sundae caramel",
+  "query": "caramel sundae",
+  "emoji": "🍨",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Chicken wings piquantes",
+  "query": "buffalo wings",
+  "emoji": "🍗",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Burger végétarien",
+  "query": "veggie burger",
+  "emoji": "🍔",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Fish and chips",
+  "query": "fish and chips",
+  "emoji": "🐟",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Corn dog",
+  "query": "corn dog",
+  "emoji": "🌭",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Mozzarella sticks",
+  "query": "mozzarella sticks",
+  "emoji": "🧀",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Nachos au fromage",
+  "query": "nachos cheese",
+  "emoji": "🧀",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Poulet frit",
+  "query": "fried chicken bucket",
+  "emoji": "🍗",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Croque-monsieur",
+  "query": "croque monsieur",
+  "emoji": "🥪",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Panini jambon fromage",
+  "query": "ham cheese panini",
+  "emoji": "🥪",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Sandwich club",
+  "query": "club sandwich",
+  "emoji": "🥪",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Hamburger au foie gras",
+  "query": "gourmet burger",
+  "emoji": "🍔",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Pizza calzone",
+  "query": "calzone",
+  "emoji": "🍕",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Bagel saumon",
+  "query": "salmon bagel",
+  "emoji": "🥯",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Smash burger",
+  "query": "smash burger",
+  "emoji": "🍔",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Poutine au bacon",
+  "query": "poutine bacon",
+  "emoji": "🍟",
+  "categories": [
+   "fast-food"
+  ]
+ },
+ {
+  "name": "Escargots au beurre",
+  "query": "escargot",
+  "emoji": "🐌",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Cuisses de grenouille",
+  "query": "frog legs",
+  "emoji": "🐸",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Andouillette",
+  "query": "andouillette",
+  "emoji": "🌭",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Foie gras",
+  "query": "foie gras",
+  "emoji": "🦆",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Bœuf bourguignon",
+  "query": "beef bourguignon",
+  "emoji": "🥘",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Coq au vin",
+  "query": "coq au vin",
+  "emoji": "🍗",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Ratatouille",
+  "query": "ratatouille",
+  "emoji": "🍆",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Cassoulet",
+  "query": "cassoulet",
+  "emoji": "🥘",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Choucroute garnie",
+  "query": "choucroute garnie",
+  "emoji": "🥬",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Tartiflette",
+  "query": "tartiflette",
+  "emoji": "🧀",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Raclette",
+  "query": "raclette cheese",
+  "emoji": "🧀",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Fondue savoyarde",
+  "query": "cheese fondue",
+  "emoji": "🧀",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Quiche lorraine",
+  "query": "quiche lorraine",
+  "emoji": "🥧",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Soupe à l'oignon",
+  "query": "french onion soup",
+  "emoji": "🧅",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Bouillabaisse",
+  "query": "bouillabaisse",
+  "emoji": "🐟",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Blanquette de veau",
+  "query": "blanquette de veau",
+  "emoji": "🍲",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Steak frites",
+  "query": "steak frites",
+  "emoji": "🥩",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Tête de veau",
+  "query": "tete de veau",
+  "emoji": "🐮",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Boudin noir",
+  "query": "black pudding",
+  "emoji": "🩸",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Rillettes",
+  "query": "rillettes",
+  "emoji": "🐷",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Pot-au-feu",
+  "query": "pot au feu",
+  "emoji": "🍲",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Hachis parmentier",
+  "query": "hachis parmentier",
+  "emoji": "🥔",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Croque-madame",
+  "query": "croque madame",
+  "emoji": "🍳",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Galette complète",
+  "query": "buckwheat galette",
+  "emoji": "🥞",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Aligot",
+  "query": "aligot",
+  "emoji": "🧀",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Gratin dauphinois",
+  "query": "gratin dauphinois",
+  "emoji": "🥔",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Salade niçoise",
+  "query": "salade nicoise",
+  "emoji": "🥗",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Flammekueche",
+  "query": "tarte flambee",
+  "emoji": "🍕",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Moules-frites",
+  "query": "moules frites",
+  "emoji": "🦪",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Ris de veau",
+  "query": "sweetbreads",
+  "emoji": "🍽️",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Rognons",
+  "query": "kidneys dish",
+  "emoji": "🍽️",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Langue de bœuf",
+  "query": "beef tongue dish",
+  "emoji": "👅",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Pieds de cochon",
+  "query": "pig trotters",
+  "emoji": "🐷",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Tripes à la mode de Caen",
+  "query": "tripe stew",
+  "emoji": "🍲",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Pâté en croûte",
+  "query": "pate en croute",
+  "emoji": "🥧",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Saucisson sec",
+  "query": "saucisson",
+  "emoji": "🥓",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Baguette beurre",
+  "query": "baguette butter",
+  "emoji": "🥖",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Escalope normande",
+  "query": "veal cream sauce",
+  "emoji": "🍗",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Confit de canard",
+  "query": "duck confit",
+  "emoji": "🦆",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Magret de canard",
+  "query": "duck breast",
+  "emoji": "🦆",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Brandade de morue",
+  "query": "brandade",
+  "emoji": "🐟",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Œufs mayo",
+  "query": "eggs mayonnaise",
+  "emoji": "🥚",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Céleri rémoulade",
+  "query": "celeriac remoulade",
+  "emoji": "🥗",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Endives au jambon",
+  "query": "endives ham gratin",
+  "emoji": "🥬",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Potjevleesch",
+  "query": "potjevleesch",
+  "emoji": "🍖",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Welsh au cheddar",
+  "query": "welsh rarebit",
+  "emoji": "🧀",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Kouign-amann",
+  "query": "kouign amann",
+  "emoji": "🧈",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Cancoillotte",
+  "query": "cancoillotte",
+  "emoji": "🧀",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Croziflette",
+  "query": "crozets gratin",
+  "emoji": "🧀",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Pissaladière",
+  "query": "pissaladiere",
+  "emoji": "🧅",
+  "categories": [
+   "france"
+  ]
+ },
+ {
+  "name": "Sushis au saumon",
+  "query": "salmon sushi",
+  "emoji": "🍣",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Sashimi de thon",
+  "query": "tuna sashimi",
+  "emoji": "🍣",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Ramen tonkotsu",
+  "query": "tonkotsu ramen",
+  "emoji": "🍜",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Pad thaï",
+  "query": "pad thai",
+  "emoji": "🍜",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Pho bœuf",
+  "query": "pho",
+  "emoji": "🍜",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Dim sum",
+  "query": "dim sum",
+  "emoji": "🥟",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Gyozas",
+  "query": "gyoza",
+  "emoji": "🥟",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Bao au porc",
+  "query": "bao bun",
+  "emoji": "🥟",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Canard laqué",
+  "query": "peking duck",
+  "emoji": "🦆",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Bibimbap",
+  "query": "bibimbap",
+  "emoji": "🍲",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Kimchi",
+  "query": "kimchi",
+  "emoji": "🥬",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Tteokbokki",
+  "query": "tteokbokki",
+  "emoji": "🌶️",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Poulet frit coréen",
+  "query": "korean fried chicken",
+  "emoji": "🍗",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Natto",
+  "query": "natto",
+  "emoji": "🫘",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Takoyaki",
+  "query": "takoyaki",
+  "emoji": "🐙",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Okonomiyaki",
+  "query": "okonomiyaki",
+  "emoji": "🥞",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Tempura de crevettes",
+  "query": "shrimp tempura",
+  "emoji": "🍤",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Curry japonais",
+  "query": "japanese curry rice",
+  "emoji": "🍛",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Onigiri",
+  "query": "onigiri",
+  "emoji": "🍙",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Mochi",
+  "query": "mochi",
+  "emoji": "🍡",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Riz cantonais",
+  "query": "fried rice",
+  "emoji": "🍚",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Porc aigre-doux",
+  "query": "sweet and sour pork",
+  "emoji": "🍖",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Nems",
+  "query": "spring rolls fried",
+  "emoji": "🥢",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Rouleaux de printemps",
+  "query": "fresh spring rolls",
+  "emoji": "🥢",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Bò bún",
+  "query": "bun bo vietnamese",
+  "emoji": "🥗",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Banh mi",
+  "query": "banh mi",
+  "emoji": "🥖",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Laksa",
+  "query": "laksa",
+  "emoji": "🍜",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Nasi goreng",
+  "query": "nasi goreng",
+  "emoji": "🍳",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Satay de poulet",
+  "query": "chicken satay",
+  "emoji": "🍢",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Durian",
+  "query": "durian fruit",
+  "emoji": "🍈",
+  "categories": [
+   "asie",
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Œuf de cent ans",
+  "query": "century egg",
+  "emoji": "🥚",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Balut",
+  "query": "balut egg",
+  "emoji": "🥚",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Tofu puant",
+  "query": "stinky tofu",
+  "emoji": "🧊",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Pattes de poulet",
+  "query": "chicken feet dim sum",
+  "emoji": "🐔",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Soupe de nids d'hirondelle",
+  "query": "bird nest soup",
+  "emoji": "🥣",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Hot pot sichuanais",
+  "query": "sichuan hot pot",
+  "emoji": "🌶️",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Mapo tofu",
+  "query": "mapo tofu",
+  "emoji": "🌶️",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Xiaolongbao",
+  "query": "xiaolongbao",
+  "emoji": "🥟",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Poke bowl",
+  "query": "poke bowl",
+  "emoji": "🥗",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Curry vert thaï",
+  "query": "thai green curry",
+  "emoji": "🍛",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Tom yum",
+  "query": "tom yum soup",
+  "emoji": "🍲",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Som tam",
+  "query": "papaya salad",
+  "emoji": "🥗",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Biryani",
+  "query": "biryani",
+  "emoji": "🍛",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Butter chicken",
+  "query": "butter chicken",
+  "emoji": "🍛",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Naan au fromage",
+  "query": "cheese naan",
+  "emoji": "🫓",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Samoussas",
+  "query": "samosa",
+  "emoji": "🥟",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Dal",
+  "query": "dal lentils",
+  "emoji": "🍲",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Tandoori",
+  "query": "tandoori chicken",
+  "emoji": "🍗",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Sushi à l'oursin",
+  "query": "uni sushi",
+  "emoji": "🍣",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Fugu",
+  "query": "fugu sashimi",
+  "emoji": "🐡",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Anguille grillée",
+  "query": "unagi",
+  "emoji": "🐍",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Ramen instantanées",
+  "query": "instant noodles",
+  "emoji": "🍜",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Matcha latte",
+  "query": "matcha latte",
+  "emoji": "🍵",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Dango",
+  "query": "dango",
+  "emoji": "🍡",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Katsu sando",
+  "query": "katsu sando",
+  "emoji": "🥪",
+  "categories": [
+   "asie"
+  ]
+ },
+ {
+  "name": "Pizza margherita",
+  "query": "margherita pizza",
+  "emoji": "🍕",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Pizza ananas",
+  "query": "hawaiian pizza",
+  "emoji": "🍍",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Pâtes carbonara",
+  "query": "spaghetti carbonara",
+  "emoji": "🍝",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Lasagnes",
+  "query": "lasagna",
+  "emoji": "🍝",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Risotto aux champignons",
+  "query": "mushroom risotto",
+  "emoji": "🍚",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Spaghetti bolognaise",
+  "query": "spaghetti bolognese",
+  "emoji": "🍝",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Gnocchi",
+  "query": "gnocchi",
+  "emoji": "🥔",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Tiramisu",
+  "query": "tiramisu",
+  "emoji": "🍰",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Burrata",
+  "query": "burrata",
+  "emoji": "🧀",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Arancini",
+  "query": "arancini",
+  "emoji": "🍙",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Osso buco",
+  "query": "osso buco",
+  "emoji": "🍖",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Carpaccio de bœuf",
+  "query": "beef carpaccio",
+  "emoji": "🥩",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Pâtes à l'encre de seiche",
+  "query": "squid ink pasta",
+  "emoji": "🦑",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Panna cotta",
+  "query": "panna cotta",
+  "emoji": "🍮",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Cannoli",
+  "query": "cannoli",
+  "emoji": "🥐",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Gelato pistache",
+  "query": "pistachio gelato",
+  "emoji": "🍨",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Focaccia",
+  "query": "focaccia",
+  "emoji": "🍞",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Pizza frite",
+  "query": "fried pizza",
+  "emoji": "🍕",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Casu marzu",
+  "query": "casu marzu cheese",
+  "emoji": "🪱",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Vitello tonnato",
+  "query": "vitello tonnato",
+  "emoji": "🥩",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Polenta",
+  "query": "polenta",
+  "emoji": "🌽",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Pâtes au pesto",
+  "query": "pesto pasta",
+  "emoji": "🌿",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Ravioli",
+  "query": "ravioli",
+  "emoji": "🥟",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Bruschetta",
+  "query": "bruschetta",
+  "emoji": "🍅",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Affogato",
+  "query": "affogato",
+  "emoji": "☕",
+  "categories": [
+   "italie"
+  ]
+ },
+ {
+  "name": "Tacos al pastor",
+  "query": "tacos al pastor",
+  "emoji": "🌮",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Burrito géant",
+  "query": "burrito",
+  "emoji": "🌯",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Quesadilla",
+  "query": "quesadilla",
+  "emoji": "🧀",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Guacamole",
+  "query": "guacamole",
+  "emoji": "🥑",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Enchiladas",
+  "query": "enchiladas",
+  "emoji": "🌶️",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Chili con carne",
+  "query": "chili con carne",
+  "emoji": "🌶️",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Nachos",
+  "query": "nachos",
+  "emoji": "🧀",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Elote",
+  "query": "elote mexican corn",
+  "emoji": "🌽",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Churros chocolat",
+  "query": "churros chocolate",
+  "emoji": "🍩",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Tamales",
+  "query": "tamales",
+  "emoji": "🫔",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Ceviche",
+  "query": "ceviche",
+  "emoji": "🐟",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Empanadas",
+  "query": "empanadas",
+  "emoji": "🥟",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Feijoada",
+  "query": "feijoada",
+  "emoji": "🫘",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Arepas",
+  "query": "arepas",
+  "emoji": "🫓",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Pão de queijo",
+  "query": "pao de queijo",
+  "emoji": "🧀",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Asado argentin",
+  "query": "argentine asado",
+  "emoji": "🥩",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Chapulines",
+  "query": "chapulines grasshoppers",
+  "emoji": "🦗",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Mole poblano",
+  "query": "mole poblano",
+  "emoji": "🍫",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Pozole",
+  "query": "pozole",
+  "emoji": "🍲",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Cochon d'Inde grillé",
+  "query": "roasted guinea pig cuy",
+  "emoji": "🐹",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Dulce de leche",
+  "query": "dulce de leche",
+  "emoji": "🍯",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Tres leches",
+  "query": "tres leches cake",
+  "emoji": "🍰",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Acai bowl",
+  "query": "acai bowl",
+  "emoji": "🫐",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Pastel de nata",
+  "query": "pastel de nata",
+  "emoji": "🥧",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Tortilla espagnole",
+  "query": "spanish tortilla",
+  "emoji": "🍳",
+  "categories": [
+   "mexique-latam"
+  ]
+ },
+ {
+  "name": "Couscous royal",
+  "query": "couscous",
+  "emoji": "🍲",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Tajine poulet citron",
+  "query": "chicken tagine",
+  "emoji": "🍲",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Falafels",
+  "query": "falafel",
+  "emoji": "🧆",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Houmous",
+  "query": "hummus",
+  "emoji": "🫘",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Chawarma",
+  "query": "shawarma",
+  "emoji": "🥙",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Baklava",
+  "query": "baklava",
+  "emoji": "🍯",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Mezze",
+  "query": "mezze platter",
+  "emoji": "🫒",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Taboulé libanais",
+  "query": "tabbouleh",
+  "emoji": "🥗",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Shakshuka",
+  "query": "shakshuka",
+  "emoji": "🍳",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Kefta",
+  "query": "kofta",
+  "emoji": "🍢",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Pastilla",
+  "query": "pastilla",
+  "emoji": "🥧",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Injera",
+  "query": "injera",
+  "emoji": "🫓",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Mafé",
+  "query": "maafe peanut stew",
+  "emoji": "🥜",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Thieboudienne",
+  "query": "thieboudienne",
+  "emoji": "🐟",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Yassa poulet",
+  "query": "chicken yassa",
+  "emoji": "🍗",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Alloco",
+  "query": "fried plantain",
+  "emoji": "🍌",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Jollof rice",
+  "query": "jollof rice",
+  "emoji": "🍚",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Brick à l'œuf",
+  "query": "brik egg",
+  "emoji": "🥚",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Loukoum",
+  "query": "turkish delight",
+  "emoji": "🍬",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Kunafa",
+  "query": "kunafa",
+  "emoji": "🧀",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Chenilles mopane",
+  "query": "mopane worms",
+  "emoji": "🐛",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Fattoush",
+  "query": "fattoush",
+  "emoji": "🥗",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Manakish au zaatar",
+  "query": "manakish",
+  "emoji": "🫓",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Harira",
+  "query": "harira",
+  "emoji": "🍲",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Msemen",
+  "query": "msemen",
+  "emoji": "🫓",
+  "categories": [
+   "moyen-orient-afrique"
+  ]
+ },
+ {
+  "name": "Huîtres crues",
+  "query": "raw oysters",
+  "emoji": "🦪",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Oursins",
+  "query": "sea urchin food",
+  "emoji": "🦔",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Plateau de fruits de mer",
+  "query": "seafood platter",
+  "emoji": "🦞",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Homard grillé",
+  "query": "grilled lobster",
+  "emoji": "🦞",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Crabe royal",
+  "query": "king crab legs",
+  "emoji": "🦀",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Poulpe grillé",
+  "query": "grilled octopus",
+  "emoji": "🐙",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Calamars frits",
+  "query": "fried calamari",
+  "emoji": "🦑",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Crevettes à l'ail",
+  "query": "garlic shrimp",
+  "emoji": "🍤",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Bulots mayo",
+  "query": "whelks",
+  "emoji": "🐚",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Saumon fumé",
+  "query": "smoked salmon",
+  "emoji": "🐟",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Caviar",
+  "query": "caviar",
+  "emoji": "🥄",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Anchois marinés",
+  "query": "marinated anchovies",
+  "emoji": "🐟",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Hareng fermenté",
+  "query": "surstromming",
+  "emoji": "🐟",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Requin fermenté",
+  "query": "hakarl",
+  "emoji": "🦈",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Couteaux grillés",
+  "query": "razor clams",
+  "emoji": "🐚",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Poulpe vivant",
+  "query": "sannakji",
+  "emoji": "🐙",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Sardines grillées",
+  "query": "grilled sardines",
+  "emoji": "🐟",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Tartare de thon",
+  "query": "tuna tartare",
+  "emoji": "🐟",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Langoustines",
+  "query": "langoustines",
+  "emoji": "🦐",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Coquilles Saint-Jacques",
+  "query": "scallops",
+  "emoji": "🐚",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Paella",
+  "query": "paella",
+  "emoji": "🥘",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Fish tacos",
+  "query": "fish tacos",
+  "emoji": "🌮",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Lotte à l'armoricaine",
+  "query": "monkfish",
+  "emoji": "🐟",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Œufs de saumon",
+  "query": "salmon roe",
+  "emoji": "🔴",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Escargots de mer",
+  "query": "sea snails",
+  "emoji": "🐚",
+  "categories": [
+   "fruits-de-mer"
+  ]
+ },
+ {
+  "name": "Tartare de bœuf",
+  "query": "beef tartare",
+  "emoji": "🥩",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Steak bleu",
+  "query": "rare steak",
+  "emoji": "🥩",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Côte de bœuf",
+  "query": "tomahawk steak",
+  "emoji": "🥩",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Wagyu",
+  "query": "wagyu beef",
+  "emoji": "🥩",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Ribs barbecue",
+  "query": "bbq ribs",
+  "emoji": "🍖",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Brisket fumé",
+  "query": "smoked brisket",
+  "emoji": "🍖",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Pulled pork",
+  "query": "pulled pork sandwich",
+  "emoji": "🐷",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Gigot d'agneau",
+  "query": "leg of lamb",
+  "emoji": "🍖",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Poulet rôti",
+  "query": "roast chicken",
+  "emoji": "🍗",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Lapin à la moutarde",
+  "query": "rabbit mustard",
+  "emoji": "🐰",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Cervelle d'agneau",
+  "query": "lamb brains dish",
+  "emoji": "🧠",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Foie de veau",
+  "query": "calf liver",
+  "emoji": "🍽️",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Cheval",
+  "query": "horse meat steak",
+  "emoji": "🐴",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Kangourou grillé",
+  "query": "kangaroo steak",
+  "emoji": "🦘",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Crocodile",
+  "query": "crocodile meat",
+  "emoji": "🐊",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Autruche",
+  "query": "ostrich steak",
+  "emoji": "🦤",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Sanglier",
+  "query": "wild boar stew",
+  "emoji": "🐗",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Haggis écossais",
+  "query": "haggis",
+  "emoji": "🐑",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Merguez",
+  "query": "merguez",
+  "emoji": "🌭",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Saucisse de Toulouse",
+  "query": "toulouse sausage",
+  "emoji": "🌭",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Bacon croustillant",
+  "query": "crispy bacon",
+  "emoji": "🥓",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Jambon cru",
+  "query": "prosciutto",
+  "emoji": "🍖",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Moelle osseuse",
+  "query": "bone marrow",
+  "emoji": "🦴",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Gésiers confits",
+  "query": "gizzards salad",
+  "emoji": "🍗",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Testicules d'agneau",
+  "query": "lamb fries",
+  "emoji": "🥚",
+  "categories": [
+   "viandes"
+  ]
+ },
+ {
+  "name": "Camembert coulant",
+  "query": "camembert",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Roquefort",
+  "query": "roquefort",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Munster",
+  "query": "munster cheese",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Maroilles",
+  "query": "maroilles",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Comté 36 mois",
+  "query": "comte cheese",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Brie de Meaux",
+  "query": "brie",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Époisses",
+  "query": "epoisses",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Chèvre chaud",
+  "query": "warm goat cheese salad",
+  "emoji": "🐐",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Mont d'Or au four",
+  "query": "baked mont d'or",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Mimolette",
+  "query": "mimolette",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Reblochon",
+  "query": "reblochon",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Fromage à raclette",
+  "query": "raclette",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Gorgonzola",
+  "query": "gorgonzola",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Halloumi grillé",
+  "query": "grilled halloumi",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Cheddar orange",
+  "query": "cheddar",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Feta",
+  "query": "feta",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Vieux Lille",
+  "query": "old lille cheese",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Fromage aux vers",
+  "query": "cheese mites",
+  "emoji": "🪱",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Mozzarella di bufala",
+  "query": "buffalo mozzarella",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Cream cheese",
+  "query": "cream cheese",
+  "emoji": "🧀",
+  "categories": [
+   "fromages"
+  ]
+ },
+ {
+  "name": "Crème brûlée",
+  "query": "creme brulee",
+  "emoji": "🍮",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Mousse au chocolat",
+  "query": "chocolate mousse",
+  "emoji": "🍫",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Fondant au chocolat",
+  "query": "lava cake",
+  "emoji": "🍫",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Tarte tatin",
+  "query": "tarte tatin",
+  "emoji": "🥧",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Tarte au citron meringuée",
+  "query": "lemon meringue pie",
+  "emoji": "🍋",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Paris-Brest",
+  "query": "paris brest",
+  "emoji": "🥐",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Éclair au chocolat",
+  "query": "chocolate eclair",
+  "emoji": "🍫",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Macarons",
+  "query": "macarons",
+  "emoji": "🍬",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Mille-feuille",
+  "query": "mille feuille",
+  "emoji": "🍰",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Profiteroles",
+  "query": "profiteroles",
+  "emoji": "🍨",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Île flottante",
+  "query": "floating island dessert",
+  "emoji": "🍮",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Baba au rhum",
+  "query": "rum baba",
+  "emoji": "🍰",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Fraisier",
+  "query": "fraisier cake",
+  "emoji": "🍓",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Forêt noire",
+  "query": "black forest cake",
+  "emoji": "🍒",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Cheesecake",
+  "query": "cheesecake",
+  "emoji": "🍰",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Brownie",
+  "query": "brownie",
+  "emoji": "🍫",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Cookie géant",
+  "query": "giant cookie",
+  "emoji": "🍪",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Donut glacé",
+  "query": "glazed donut",
+  "emoji": "🍩",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Cronut",
+  "query": "cronut",
+  "emoji": "🍩",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Pancakes sirop d'érable",
+  "query": "pancakes maple syrup",
+  "emoji": "🥞",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Gaufre chantilly",
+  "query": "waffle whipped cream",
+  "emoji": "🧇",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Crêpe Nutella",
+  "query": "nutella crepe",
+  "emoji": "🥞",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Banana split",
+  "query": "banana split",
+  "emoji": "🍌",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Riz au lait",
+  "query": "rice pudding",
+  "emoji": "🍚",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Flan pâtissier",
+  "query": "flan patissier",
+  "emoji": "🍮",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Carrot cake",
+  "query": "carrot cake",
+  "emoji": "🥕",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Red velvet",
+  "query": "red velvet cake",
+  "emoji": "🎂",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Cupcake arc-en-ciel",
+  "query": "rainbow cupcake",
+  "emoji": "🧁",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Tarte aux fraises",
+  "query": "strawberry tart",
+  "emoji": "🍓",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Bûche de Noël",
+  "query": "yule log cake",
+  "emoji": "🎄",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Galette des rois",
+  "query": "galette des rois",
+  "emoji": "👑",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Kouglof",
+  "query": "kouglof",
+  "emoji": "🍞",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Canelés",
+  "query": "canele",
+  "emoji": "🍮",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Far breton",
+  "query": "far breton",
+  "emoji": "🍮",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Calisson",
+  "query": "calisson",
+  "emoji": "🍬",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Pavlova",
+  "query": "pavlova",
+  "emoji": "🍓",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Glace vanille",
+  "query": "vanilla ice cream",
+  "emoji": "🍦",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Sorbet citron",
+  "query": "lemon sorbet",
+  "emoji": "🍋",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Bubble waffle",
+  "query": "bubble waffle",
+  "emoji": "🧇",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Gâteau arc-en-ciel",
+  "query": "rainbow cake",
+  "emoji": "🌈",
+  "categories": [
+   "desserts"
+  ]
+ },
+ {
+  "name": "Croissant au beurre",
+  "query": "croissant",
+  "emoji": "🥐",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Pain au chocolat",
+  "query": "pain au chocolat",
+  "emoji": "🥐",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Œufs bénédicte",
+  "query": "eggs benedict",
+  "emoji": "🍳",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "English breakfast",
+  "query": "full english breakfast",
+  "emoji": "🍳",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Avocado toast",
+  "query": "avocado toast",
+  "emoji": "🥑",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Porridge",
+  "query": "porridge oats",
+  "emoji": "🥣",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Granola yaourt",
+  "query": "granola yogurt",
+  "emoji": "🥣",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Pain perdu",
+  "query": "french toast",
+  "emoji": "🍞",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Tartine Nutella",
+  "query": "nutella toast",
+  "emoji": "🍫",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Céréales au lait",
+  "query": "cereal milk",
+  "emoji": "🥣",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Œufs brouillés",
+  "query": "scrambled eggs",
+  "emoji": "🍳",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Bagel cream cheese",
+  "query": "bagel cream cheese",
+  "emoji": "🥯",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Smoothie bowl",
+  "query": "smoothie bowl",
+  "emoji": "🍓",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Chocolatine",
+  "query": "chocolatine",
+  "emoji": "🥐",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Brioche",
+  "query": "brioche",
+  "emoji": "🍞",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Beans on toast",
+  "query": "beans on toast",
+  "emoji": "🫘",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Vegemite sur toast",
+  "query": "vegemite toast",
+  "emoji": "🍞",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Congee",
+  "query": "congee",
+  "emoji": "🥣",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Petit-déj japonais",
+  "query": "japanese breakfast",
+  "emoji": "🍱",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Pancakes japonais soufflés",
+  "query": "japanese souffle pancakes",
+  "emoji": "🥞",
+  "categories": [
+   "petit-dej"
+  ]
+ },
+ {
+  "name": "Crêpe jambon fromage",
+  "query": "ham cheese crepe",
+  "emoji": "🥞",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Churros",
+  "query": "churros",
+  "emoji": "🍩",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Barbe à papa",
+  "query": "cotton candy",
+  "emoji": "🍭",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Pomme d'amour",
+  "query": "candy apple",
+  "emoji": "🍎",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Chouchous",
+  "query": "candied peanuts",
+  "emoji": "🥜",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Arancini géants",
+  "query": "arancini",
+  "emoji": "🍙",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Hot-dog au fromage",
+  "query": "cheese hot dog",
+  "emoji": "🌭",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Tornado potato",
+  "query": "tornado potato",
+  "emoji": "🥔",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Brochettes de scorpions",
+  "query": "scorpion skewer",
+  "emoji": "🦂",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Pani puri",
+  "query": "pani puri",
+  "emoji": "🥟",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Bunny chow",
+  "query": "bunny chow",
+  "emoji": "🍞",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Currywurst",
+  "query": "currywurst",
+  "emoji": "🌭",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Pretzel géant",
+  "query": "giant pretzel",
+  "emoji": "🥨",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Langos",
+  "query": "langos",
+  "emoji": "🫓",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Trdelník",
+  "query": "trdelnik",
+  "emoji": "🥐",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Gözleme",
+  "query": "gozleme",
+  "emoji": "🫓",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Corn dog coréen",
+  "query": "korean corn dog",
+  "emoji": "🌭",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Bánh xèo",
+  "query": "banh xeo",
+  "emoji": "🥞",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Socca niçoise",
+  "query": "socca",
+  "emoji": "🫓",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Panisse",
+  "query": "panisse",
+  "emoji": "🍟",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Bokit",
+  "query": "bokit",
+  "emoji": "🥪",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Arepa reina pepiada",
+  "query": "arepa",
+  "emoji": "🫓",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Hotteok",
+  "query": "hotteok",
+  "emoji": "🥞",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Taiyaki",
+  "query": "taiyaki",
+  "emoji": "🐟",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Gaufre de Liège",
+  "query": "liege waffle",
+  "emoji": "🧇",
+  "categories": [
+   "street-food"
+  ]
+ },
+ {
+  "name": "Insectes grillés",
+  "query": "fried insects food",
+  "emoji": "🦗",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Vers de farine",
+  "query": "mealworms snack",
+  "emoji": "🐛",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Fourmis au chocolat",
+  "query": "chocolate covered ants",
+  "emoji": "🐜",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Tarentule frite",
+  "query": "fried tarantula",
+  "emoji": "🕷️",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Sauterelles caramélisées",
+  "query": "grasshopper snack",
+  "emoji": "🦗",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Œil de thon",
+  "query": "tuna eyeball",
+  "emoji": "👁️",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Sang de canard",
+  "query": "duck blood soup",
+  "emoji": "🩸",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Escargot de Bourgogne géant",
+  "query": "giant snail dish",
+  "emoji": "🐌",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Méduse en salade",
+  "query": "jellyfish salad",
+  "emoji": "🪼",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Langue de canard",
+  "query": "duck tongue",
+  "emoji": "👅",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Crête de coq",
+  "query": "cockscomb dish",
+  "emoji": "🐓",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Serpent grillé",
+  "query": "grilled snake",
+  "emoji": "🐍",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Rat des champs",
+  "query": "field rat grilled",
+  "emoji": "🐀",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Pizza au Nutella",
+  "query": "nutella pizza",
+  "emoji": "🍕",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Spaghetti à la banane",
+  "query": "banana spaghetti",
+  "emoji": "🍌",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Sushi au chocolat",
+  "query": "chocolate sushi",
+  "emoji": "🍣",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Glace au fromage",
+  "query": "cheese ice cream",
+  "emoji": "🍦",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Glace à l'ail",
+  "query": "garlic ice cream",
+  "emoji": "🧄",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Burger au donut",
+  "query": "donut burger",
+  "emoji": "🍩",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Pizza au kebab",
+  "query": "kebab pizza",
+  "emoji": "🍕",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Lasagne en barre",
+  "query": "lasagna bar",
+  "emoji": "🍝",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Frites trempées dans la glace",
+  "query": "fries ice cream",
+  "emoji": "🍟",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Cornichons au chocolat",
+  "query": "chocolate pickles",
+  "emoji": "🥒",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Mayonnaise sur la pizza",
+  "query": "mayo pizza",
+  "emoji": "🍕",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Ketchup sur les pâtes",
+  "query": "ketchup pasta",
+  "emoji": "🍝",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Beurre de cacahuète et cornichon",
+  "query": "peanut butter pickle sandwich",
+  "emoji": "🥜",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Café au fromage",
+  "query": "cheese coffee",
+  "emoji": "☕",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Soda au concombre",
+  "query": "cucumber soda",
+  "emoji": "🥒",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Lait de chamelle",
+  "query": "camel milk",
+  "emoji": "🐪",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Bonbons au wasabi",
+  "query": "wasabi candy",
+  "emoji": "🍬",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Chips au chocolat",
+  "query": "chocolate chips potato",
+  "emoji": "🍫",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Œuf de crocodile",
+  "query": "crocodile egg",
+  "emoji": "🐊",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Poisson-globe",
+  "query": "pufferfish",
+  "emoji": "🐡",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Jell-O salade",
+  "query": "jello salad",
+  "emoji": "🟩",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Sandwich à la frite",
+  "query": "chip butty",
+  "emoji": "🍟",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Bœuf au Coca",
+  "query": "coke beef",
+  "emoji": "🥤",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Oreos frits",
+  "query": "fried oreos",
+  "emoji": "🍪",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Beurre frit",
+  "query": "fried butter",
+  "emoji": "🧈",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Mars frit",
+  "query": "deep fried mars bar",
+  "emoji": "🍫",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Mayonnaise en dessert",
+  "query": "mayonnaise",
+  "emoji": "🥄",
+  "categories": [
+   "bizarre"
+  ]
+ },
+ {
+  "name": "Fruit du dragon",
+  "query": "dragon fruit",
+  "emoji": "🐉",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Mangoustan",
+  "query": "mangosteen",
+  "emoji": "🟣",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Litchi",
+  "query": "lychee",
+  "emoji": "🍒",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Ramboutan",
+  "query": "rambutan",
+  "emoji": "🔴",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Kaki",
+  "query": "persimmon",
+  "emoji": "🟠",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Grenade",
+  "query": "pomegranate",
+  "emoji": "🔴",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Figue fraîche",
+  "query": "fresh fig",
+  "emoji": "🟣",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Fruit de la passion",
+  "query": "passion fruit",
+  "emoji": "💛",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Kiwi doré",
+  "query": "gold kiwi",
+  "emoji": "🥝",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Jacquier",
+  "query": "jackfruit",
+  "emoji": "🍈",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Noix de coco fraîche",
+  "query": "fresh coconut",
+  "emoji": "🥥",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Citron entier",
+  "query": "whole lemon",
+  "emoji": "🍋",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Pamplemousse",
+  "query": "grapefruit",
+  "emoji": "🍊",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Mangue verte au piment",
+  "query": "green mango chili",
+  "emoji": "🥭",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Ananas grillé",
+  "query": "grilled pineapple",
+  "emoji": "🍍",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Pastèque",
+  "query": "watermelon",
+  "emoji": "🍉",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Olives noires",
+  "query": "black olives",
+  "emoji": "🫒",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Brocoli vapeur",
+  "query": "steamed broccoli",
+  "emoji": "🥦",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Choux de Bruxelles",
+  "query": "brussels sprouts",
+  "emoji": "🥬",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Betterave crue",
+  "query": "raw beetroot",
+  "emoji": "🫜",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Endives crues",
+  "query": "endive",
+  "emoji": "🥬",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Céleri branche",
+  "query": "celery sticks",
+  "emoji": "🥬",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Épinards",
+  "query": "spinach",
+  "emoji": "🥬",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Artichaut",
+  "query": "artichoke",
+  "emoji": "🌿",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Asperges blanches",
+  "query": "white asparagus",
+  "emoji": "🌿",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Radis noir",
+  "query": "black radish",
+  "emoji": "🟤",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Topinambour",
+  "query": "jerusalem artichoke",
+  "emoji": "🥔",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Gombo",
+  "query": "okra",
+  "emoji": "🌿",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Champignons crus",
+  "query": "raw mushrooms",
+  "emoji": "🍄",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Piment habanero",
+  "query": "habanero pepper",
+  "emoji": "🌶️",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Ail confit",
+  "query": "confit garlic",
+  "emoji": "🧄",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Oignon cru",
+  "query": "raw onion",
+  "emoji": "🧅",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Cornichons",
+  "query": "pickles",
+  "emoji": "🥒",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Aubergine grillée",
+  "query": "grilled eggplant",
+  "emoji": "🍆",
+  "categories": [
+   "fruits-legumes"
+  ]
+ },
+ {
+  "name": "Bubble tea",
+  "query": "bubble tea",
+  "emoji": "🧋",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Café noir sans sucre",
+  "query": "black coffee",
+  "emoji": "☕",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Chocolat chaud viennois",
+  "query": "hot chocolate whipped cream",
+  "emoji": "☕",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Thé matcha",
+  "query": "matcha tea",
+  "emoji": "🍵",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Kombucha",
+  "query": "kombucha",
+  "emoji": "🫙",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Jus de céleri",
+  "query": "celery juice",
+  "emoji": "🥬",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Smoothie épinards",
+  "query": "green smoothie",
+  "emoji": "🥤",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Lait fraise",
+  "query": "strawberry milk",
+  "emoji": "🥛",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Coca sans bulles",
+  "query": "flat soda",
+  "emoji": "🥤",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Boisson énergisante",
+  "query": "energy drink",
+  "emoji": "⚡",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Jus de cornichon",
+  "query": "pickle juice",
+  "emoji": "🥒",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Lassi mangue",
+  "query": "mango lassi",
+  "emoji": "🥭",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Horchata",
+  "query": "horchata",
+  "emoji": "🥛",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Thé au beurre de yak",
+  "query": "butter tea",
+  "emoji": "🍵",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Café Dalgona",
+  "query": "dalgona coffee",
+  "emoji": "☕",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Limonade maison",
+  "query": "lemonade",
+  "emoji": "🍋",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Eau de coco",
+  "query": "coconut water",
+  "emoji": "🥥",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Ayran",
+  "query": "ayran",
+  "emoji": "🥛",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Kefir",
+  "query": "kefir",
+  "emoji": "🥛",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Root beer",
+  "query": "root beer float",
+  "emoji": "🍺",
+  "categories": [
+   "boissons"
+  ]
+ },
+ {
+  "name": "Chips au vinaigre",
+  "query": "salt vinegar chips",
+  "emoji": "🥔",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Popcorn caramel",
+  "query": "caramel popcorn",
+  "emoji": "🍿",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Réglisse",
+  "query": "licorice",
+  "emoji": "🍬",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Réglisse salée",
+  "query": "salty licorice salmiak",
+  "emoji": "🖤",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Fraises Tagada",
+  "query": "strawberry gummy candy",
+  "emoji": "🍓",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Dragibus",
+  "query": "jelly beans",
+  "emoji": "🍬",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Marshmallow grillé",
+  "query": "toasted marshmallow",
+  "emoji": "🔥",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Bonbons acidulés",
+  "query": "sour candy",
+  "emoji": "🍬",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Chewing-gum",
+  "query": "bubble gum",
+  "emoji": "🫧",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Barre chocolatée",
+  "query": "chocolate bar",
+  "emoji": "🍫",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Kinder Bueno",
+  "query": "chocolate wafer bar",
+  "emoji": "🍫",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Pringles",
+  "query": "stacked potato chips",
+  "emoji": "🥔",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Cacahuètes",
+  "query": "peanuts",
+  "emoji": "🥜",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Pistaches",
+  "query": "pistachios",
+  "emoji": "🥜",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Cheetos",
+  "query": "cheese puffs",
+  "emoji": "🧀",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Chips de crevette",
+  "query": "prawn crackers",
+  "emoji": "🦐",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Algues grillées",
+  "query": "seaweed snack",
+  "emoji": "🟩",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Takis",
+  "query": "rolled tortilla chips",
+  "emoji": "🌶️",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Bonbon au piment",
+  "query": "spicy candy",
+  "emoji": "🌶️",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Guimauve en chocolat",
+  "query": "chocolate marshmallow",
+  "emoji": "🍫",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Pâte à tartiner à la cuillère",
+  "query": "spoonful chocolate spread",
+  "emoji": "🥄",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Biscuit trempé",
+  "query": "dunked cookie milk",
+  "emoji": "🍪",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Cornet de frites",
+  "query": "fries cone",
+  "emoji": "🍟",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Crackers",
+  "query": "crackers",
+  "emoji": "🍘",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Cookie dough cru",
+  "query": "cookie dough",
+  "emoji": "🍪",
+  "categories": [
+   "snacks-bonbons"
+  ]
+ },
+ {
+  "name": "Salade de quinoa",
+  "query": "quinoa salad",
+  "emoji": "🥗",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Buddha bowl",
+  "query": "buddha bowl",
+  "emoji": "🥗",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Tofu nature",
+  "query": "plain tofu",
+  "emoji": "🧊",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Galettes de riz",
+  "query": "rice cakes",
+  "emoji": "🍘",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Saumon avocat",
+  "query": "salmon avocado",
+  "emoji": "🐟",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Blanc de poulet riz brocoli",
+  "query": "chicken rice broccoli",
+  "emoji": "🍗",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Chia pudding",
+  "query": "chia pudding",
+  "emoji": "🥣",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Soupe de légumes",
+  "query": "vegetable soup",
+  "emoji": "🍲",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Salade César",
+  "query": "caesar salad",
+  "emoji": "🥗",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Wrap végan",
+  "query": "vegan wrap",
+  "emoji": "🌯",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Lentilles corail",
+  "query": "red lentils",
+  "emoji": "🫘",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Edamame",
+  "query": "edamame",
+  "emoji": "🫛",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Houmous de betterave",
+  "query": "beet hummus",
+  "emoji": "🫜",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Steak de chou-fleur",
+  "query": "cauliflower steak",
+  "emoji": "🥦",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Pâtes de courgette",
+  "query": "zucchini noodles",
+  "emoji": "🥒",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Fromage blanc 0%",
+  "query": "cottage cheese",
+  "emoji": "🥣",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Œufs durs",
+  "query": "boiled eggs",
+  "emoji": "🥚",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Spiruline",
+  "query": "spirulina",
+  "emoji": "🟩",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Graines germées",
+  "query": "sprouts",
+  "emoji": "🌱",
+  "categories": [
+   "healthy"
+  ]
+ },
+ {
+  "name": "Overnight oats",
+  "query": "overnight oats",
+  "emoji": "🥣",
+  "categories": [
+   "healthy"
+  ]
+ }
+]

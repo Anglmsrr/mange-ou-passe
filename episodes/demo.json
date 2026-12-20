@@ -1,0 +1,44 @@
+{
+  "id": "demo",
+  "lang": "fr",
+  "voice": "fr-FR-DeniseNeural",
+  "rate": "+8%",
+  "intro": "Mange ou passe, spécial cuisine du monde !",
+  "outro": "Alors, combien t'en as mangé ? Écris ton score en commentaire !",
+  "decisionSeconds": 3.0,
+  "items": [
+    {
+      "name": "Sushis au saumon",
+      "query": "salmon sushi"
+    },
+    {
+      "name": "Escargots au beurre",
+      "query": "escargot"
+    },
+    {
+      "name": "Pizza ananas",
+      "query": "hawaiian pizza"
+    },
+    {
+      "name": "Huîtres crues",
+      "query": "raw oysters"
+    },
+    {
+      "name": "Ramen tonkotsu",
+      "query": "tonkotsu ramen"
+    },
+    {
+      "name": "Tartare de bœuf",
+      "query": "beef tartare"
+    },
+    {
+      "name": "Cuisses de grenouille",
+      "query": "frog legs",
+      "pick": 1
+    },
+    {
+      "name": "Churros chocolat",
+      "query": "churros chocolate"
+    }
+  ]
+}

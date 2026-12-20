@@ -1,0 +1,13 @@
+node_modules/
+.venv/
+out/
+.env
+public/episodes/
+cache/
+uploads/
+.mcp.json
+public/sfx/
+episodes/mcp-*.json
+__pycache__/
+*.pyc
+.DS_Store

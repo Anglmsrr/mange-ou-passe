@@ -1,0 +1,51 @@
+{
+  "id": "surprises-test",
+  "intro": "Mange ou passe, édition surprise !",
+  "outro": "Alors, combien t'en as mangé ? Écris ton score en commentaire !",
+  "items": [
+    {
+      "name": "Tarentule frite",
+      "query": "fried tarantula",
+      "emoji": "🕷️",
+      "surprise": "zoom"
+    },
+    {
+      "name": "Pizza margherita",
+      "query": "margherita pizza",
+      "emoji": "🍕",
+      "surprise": false
+    },
+    {
+      "name": "Bubble tea",
+      "query": "bubble tea",
+      "emoji": "🧋",
+      "surprise": "sticker"
+    },
+    {
+      "name": "Natto",
+      "query": "natto",
+      "emoji": "🫘",
+      "surprise": "fakeout"
+    },
+    {
+      "name": "Croissant au beurre",
+      "query": "croissant",
+      "emoji": "🥐",
+      "surprise": "rain",
+      "eatPercent": 88
+    },
+    {
+      "name": "Kimchi",
+      "query": "kimchi",
+      "emoji": "🥬",
+      "surprise": "tap"
+    },
+    {
+      "name": "Pizza ananas",
+      "query": "hawaiian pizza",
+      "emoji": "🍍",
+      "surprise": "reaction",
+      "eatPercent": 50
+    }
+  ]
+}
