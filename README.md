@@ -32,7 +32,7 @@ Un fichier JSON (ou une seule phrase à un agent IA) → une vidéo **MP4 1080×
 | ⏱️ **Compte à rebours** | barre animée + tic-tac, boutons MANGE / PASSE qui pulsent |
 | 📊 **Fausses statistiques** | « ce qu'ont choisi les autres » : pourcentages crédibles selon l'aliment, couronne 👑 au gagnant |
 | 🎲 **Imprévus** | zoom dramatique, pluie d'emojis, fausses stats qui buggent, main qui appuie, sticker, la voix qui réagit |
-| 🎬 **Transitions** | slide, wipe, flip, iris, clock-wipe, fondu… + bruitages synthétisés (aucun droit d'auteur) |
+| 🎬 **Transitions** | slide, wipe, flip, iris, clock-wipe, fondu… + bruitages synthétisés |
 | 🗂️ **504 aliments** | 17 catégories prêtes : bizarre, desserts, asie, france, fromages, street-food… |
 | 🤖 **Serveur MCP** | 16 outils pour Claude, Cursor ou n'importe quel agent : créer, personnaliser, rendre, prévisualiser |
 
@@ -261,11 +261,9 @@ Timeline d'un épisode préparé : `node scripts/timeline.mjs <id>`.
 
 ---
 
-## 📜 Licences et crédits
+## 📜 Crédits
 
-- **Photos** : `public/episodes/<id>/CREDITS.txt` liste auteurs et licences. Les photos CC-BY demandent un crédit
-  (dans la description TikTok). Pexels ne demande pas de crédit.
+- **Photos** : `public/episodes/<id>/CREDITS.txt` liste l'auteur et la source de chaque photo.
 - **Voix** : voix neuronales Microsoft via [edge-tts](https://github.com/rany2/edge-tts) (service en ligne).
-- **[Remotion](https://www.remotion.dev/license)** : gratuit pour les particuliers et les entreprises de 3 personnes
-  au plus, licence payante au-delà.
-- Bruitages synthétisés par le code : aucun droit à payer.
+- **Vidéo** : [Remotion](https://www.remotion.dev).
+- **Bruitages** : synthétisés par le code.

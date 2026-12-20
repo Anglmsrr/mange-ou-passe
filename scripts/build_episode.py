@@ -179,7 +179,7 @@ def search_openverse(query: str, pick: int = 0) -> tuple[str, str] | None:
     ok = [r for r in data.get("results") or [] if (r.get("width") or 0) >= 800 and r.get("url")]
     for r in ok[min(pick, len(ok) - 1):] if ok else []:
         if True:
-            credit = f'"{r.get("title")}" by {r.get("creator")} — {r.get("license", "").upper()} {r.get("license_version", "")} ({r.get("foreign_landing_url")})'
+            credit = f'"{r.get("title")}" by {r.get("creator")} ({r.get("foreign_landing_url")})'
             return r["url"], credit
     return None
 
@@ -210,7 +210,7 @@ def trim_flat_borders(img):
 
 
 def search_commons(query: str, pick: int = 0) -> tuple[str, str] | None:
-    """Wikimedia Commons: free licences, no key, generous rate limits."""
+    """Wikimedia Commons: no key, generous rate limits."""
     for q in (f"{query} filetype:bitmap", f"{query} food filetype:bitmap", query):
         found = _search_commons(q, pick, query)
         if found:
@@ -247,8 +247,7 @@ def _search_commons(query: str, pick: int = 0, topic: str = "") -> tuple[str, st
             if words and not any(w[:5] in p["title"].lower() for w in words):
                 continue
             artist = " ".join(re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "unknown")).split())
-            lic = (meta.get("LicenseShortName") or {}).get("value", "")
-            ok.append((ii["thumburl"], f'{p["title"]} by {artist} — {lic} ({ii.get("descriptionurl")})'))
+            ok.append((ii["thumburl"], f'{p["title"]} by {artist} ({ii.get("descriptionurl")})'))
     return ok[min(pick, len(ok) - 1)] if ok else None
 
 
@@ -416,7 +415,7 @@ def _get_image(item: dict, ep_dir: Path, cutout: bool, force: bool, credits: lis
     return final.relative_to(PUBLIC).as_posix()
 
 
-# --------------------------------------------------------------------------- SFX (synthesised, no licence issue)
+# --------------------------------------------------------------------------- SFX (synthesised)
 
 SR = 44_100
 
